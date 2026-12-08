@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-external-system-debugging"
+  short_description: >-
+    涉及瀏覽器、編輯器、CDN/WAF、IM 平台、操作系統剪貼板、第三方 SaaS 等"外部黑盒系統"的程式碼編寫或 bug 調試時觸發。強制先抓真實環境資料再推理,避免連續 2 輪"憑程式碼推理"的修復 no-op。關鍵詞:粘貼/複製異常、跨平台顯示不一致、第三方 API 怪結果、CDN/WAF 攔截、本地復現失敗、HTML→MD 轉換丟屬性。
+policy:
+  allow_implicit_invocation: true

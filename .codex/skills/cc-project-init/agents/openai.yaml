@@ -1,0 +1,6 @@
+interface:
+  display_name: "project-init"
+  short_description: "顯式初始化項目說明與基礎腳手架文件。"
+  default_prompt: "使用 $project-init 掃描當前倉庫，生成項目級 AGENTS.md，並初始化最小項目級 .codex 骨架（.codex/tasks、.codex/tasks/archived、.codex/templates），不覆蓋已有項目文件。如果創建骨架時遇到工作區權限邊界，應主動請求平台的批准提示來執行 mkdir，而不是靜默跳過。隨後只補充當前技術棧真正需要、且經用戶確認的初始化文件。預設不生成 README.md；如果用戶期望生成或刷新 README.md，說明該工作屬於 $project-scan，並建議接著執行 $project-scan。"
+policy:
+  allow_implicit_invocation: false

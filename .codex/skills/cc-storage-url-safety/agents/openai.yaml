@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-storage-url-safety"
+  short_description: >-
+    當使用 MinIO/OSS/S3 等對象存儲、設計文件上傳下載功能時觸發。提供存儲 URL 策略選擇規範，防止 URL 過期、訪問失敗等問題。
+policy:
+  allow_implicit_invocation: true

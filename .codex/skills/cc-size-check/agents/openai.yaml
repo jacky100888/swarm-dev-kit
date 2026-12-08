@@ -1,0 +1,3 @@
+name: cc-size-check
+description: 程式碼簡化與文件行數檢查，支持全項目掃描和單文件審查
+implicit: true

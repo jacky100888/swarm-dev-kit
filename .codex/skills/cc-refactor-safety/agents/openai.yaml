@@ -1,0 +1,3 @@
+name: cc-refactor-safety
+description: 程式碼重構安全檢查，支持表格/資料結構/條件分支重構驗證
+implicit: true

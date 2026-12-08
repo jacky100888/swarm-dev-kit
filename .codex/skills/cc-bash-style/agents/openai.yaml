@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Bash Style"
+  short_description: "Shell、Dockerfile、Makefile 與命令片段寫法規範。"
+policy:
+  allow_implicit_invocation: true

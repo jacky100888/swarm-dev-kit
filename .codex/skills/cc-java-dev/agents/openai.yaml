@@ -1,0 +1,5 @@
+interface:
+  display_name: "cc-java-dev"
+  short_description: "Java 與 Spring Boot 開發規範、DTO 更新、分頁和測試約束。"
+policy:
+  allow_implicit_invocation: true

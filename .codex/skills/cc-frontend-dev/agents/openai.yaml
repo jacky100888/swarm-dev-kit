@@ -1,0 +1,5 @@
+interface:
+  display_name: "cc-frontend-dev"
+  short_description: "前端開發規範：Vue、React、TypeScript、組件庫與常見狀態陷阱。"
+policy:
+  allow_implicit_invocation: true

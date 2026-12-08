@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Review"
+  short_description: "顯式程式碼審查工作流：quick、full、security，預設簡體中文輸出。"
+policy:
+  allow_implicit_invocation: false

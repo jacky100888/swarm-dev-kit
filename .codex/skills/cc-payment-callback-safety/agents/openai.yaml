@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-payment-callback-safety"
+  short_description: >-
+    當程式碼涉及支付回調、webhook 通知、notify_url、微信支付/支付寶回調處理時觸發。防止回調偽造、重放攻擊、金額篡改等支付安全問題。
+policy:
+  allow_implicit_invocation: true

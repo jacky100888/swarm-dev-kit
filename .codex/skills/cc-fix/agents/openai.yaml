@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-fix"
+  short_description: "顯式 bug 修復與結構化 debug 工作流。"
+  default_prompt: "使用 $cc-fix 先確認預期行為和當前症狀，再閱讀相關程式碼並提出最小修複方案。如果本次修復打斷了已在進行中的主任務，先記錄斷點（包含主任務的恢復入口和下一步），再切換上下文。"
+policy:
+  allow_implicit_invocation: false

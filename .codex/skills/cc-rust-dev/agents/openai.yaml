@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Rust Dev"
+  short_description: "Rust 模組組織、錯誤處理、Tokio 非同步與 Axum 路由規範。"
+policy:
+  allow_implicit_invocation: true

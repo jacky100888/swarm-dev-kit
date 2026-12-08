@@ -1,0 +1,3 @@
+name: cc-field-mapping-safety
+description: 當重構涉及字段映射（dataIndex、枚舉映射、類型轉換）時觸發。防止字段名推測錯誤，確保字段映射的正確性。
+implicit: true

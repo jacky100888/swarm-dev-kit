@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Core Defensive"
+  short_description: "通用防禦性編碼：最小改動、真實邊界處理、避免過度兜底。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,3 @@
+name: cc-streaming-export-safety
+description: 當實現用戶驅動的大文件導出或批量序列化（Excel/CSV/JSON/JSONL/PDF，資料量未知或超過 1 萬行/10 MB）時觸發；普通小文件下載、靜態資源下載、非導出 Writer/Report 類不觸發。防止 OOM、臨時文件殘留、同步導出阻塞 HTTP 執行緒和表格公式注入。
+implicit: true

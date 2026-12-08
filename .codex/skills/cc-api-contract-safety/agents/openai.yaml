@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-api-contract-safety"
+  short_description: "前後端接口契約安全：響應包裝、分頁結構、篩選項和相容退出條件。"
+  default_prompt: "當 API 開發或前後端聯調涉及響應包裝、分頁結構、篩選項 payload、枚舉值或臨時相容分支時，使用 $cc-api-contract-safety。先核對真實的請求/響應契約和項目統一成功響應包裝，優先修復後端契約漂移，而不是用前端相容掩蓋。如果保留了相容分支，必須同時記錄清理條件。"
+policy:
+  allow_implicit_invocation: true

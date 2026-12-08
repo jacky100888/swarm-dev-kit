@@ -1,0 +1,3 @@
+name: cc-query-performance-safety
+description: 當程式碼涉及循環內查詢、批量 ID 查詢、IN 子句、BFS/遞歸遍歷、嵌套 service 調用時觸發。防止 N+1 查詢、IN 子句過長、遞歸記憶體炸裂等性能陷阱。
+implicit: true

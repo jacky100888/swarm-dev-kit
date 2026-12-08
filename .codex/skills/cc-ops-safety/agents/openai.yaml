@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Ops Safety"
+  short_description: "環境敏感操作的風險說明、回滾思路與影響面控制。"
+policy:
+  allow_implicit_invocation: true

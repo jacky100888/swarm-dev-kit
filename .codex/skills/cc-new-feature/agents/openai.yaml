@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-new-feature"
+  short_description: "顯式推進新功能：需求澄清、設計、實現、驗證與恢復。"
+  default_prompt: "使用 $cc-new-feature 時，先實際執行 mkdir -p .codex/tasks/archived 確保項目級 .codex/tasks 與 .codex/tasks/archived 目錄存在。不要把目錄缺失等同於不可寫。如果創建項目級 .codex 骨架時遇到工作區權限邊界，應主動請求平台的批准提示來執行 mkdir，而不是隻報告目錄不可寫。接著掃描 .codex/tasks，把已標記為已完成的任務文件立即移到 .codex/tasks/archived。檢查 .codex/tasks 中是否有可恢復任務（忽略 .codex/tasks/archived），僅在目錄存在後才驗證當前會話能否寫入項目級 .codex/tasks。如果用戶只想記錄尚未開始或被打斷的功能，保持任務狀態為「需求中」或「待開始」而不是「進行中」，並優先將純狀態記錄工作交給 $cc-task-state。只有當功能真正進入實施階段時，才顯式將主任務狀態切換為「進行中」。只有在走過批准路徑後項目目錄依然真的不可寫，才顯式說明持久化約束並回退到 ~/.codex/tasks。等到實施真正即將開始時，再就範圍、邊界條件和依賴提出最少必要的澄清問題；實施過程中保持活動任務文件同步更新，完成後把它移到對應的 archived 目錄。"
+policy:
+  allow_implicit_invocation: false

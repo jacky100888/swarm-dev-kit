@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-time-zone-safety"
+  short_description: >-
+    當程式碼出現 LocalDate.now() / LocalDateTime.now() / Instant.now() / new Date() / Date.now() / time.Now() 等"當前時間"調用，或涉及周/月/日起點、跨時區比較、資料庫時間字段時觸發。防止生產環境時區漂移導致的統計錯亂。
+policy:
+  allow_implicit_invocation: true

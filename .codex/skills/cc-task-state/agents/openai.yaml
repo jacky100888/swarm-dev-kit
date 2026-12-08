@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-task-state"
+  short_description: "沉澱任務狀態、打斷點和恢復入口，避免進展只留在對話裡。"
+  default_prompt: "使用 $cc-task-state 將用戶用自然語言描述的進度更新轉化為項目級 .codex/tasks 狀態。先確認當前會話真的可以寫入項目級 tasks 目錄；如果項目級初始化遇到權限邊界，主動請求平台的批准路徑；只有在走過批准路徑後項目目錄依然不可寫時，才描述回退方案。多個任務主題應拆成獨立任務記錄；尚未開始的工作保持「需求中」或「待開始」而不是「進行中」；在因修復打斷而切換上下文之前，先添加中斷斷點；記錄具體的恢復入口和下一步動作。"
+policy:
+  allow_implicit_invocation: false

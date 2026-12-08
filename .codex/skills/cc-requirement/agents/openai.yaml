@@ -1,0 +1,6 @@
+interface:
+  display_name: "requirement"
+  short_description: "顯式需求文件與 interrogate 工作流。"
+  default_prompt: "使用 $requirement 在選擇 interrogate 或 requirement-doc 輸出形式之前，先識別業務目標、成功標準和模糊邊界。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-commit-msg"
+  short_description: "顯式生成 Git commit message，預設分析 staged diff。"
+  default_prompt: "使用 $cc-commit-msg 為當前改動生成 Git commit message。預設只看 staged diff，用戶明確要求 all 或全部變更時再看完整工作區 diff。輸出語言：type 關鍵字保留英文（feat/fix/refactor/style/docs/test/chore），subject 與 body 必須使用簡體中文。回覆末尾必須給出 heredoc 形式的 git commit 命令（git commit -m \"$(cat <<'EOF' ... EOF)\"），確保 subject 單行 + 空行 + body 多行 bullet 的結構在 shell 解析後仍然保留——禁止輸出 -m \"...\\n...\" 這種單行形式，禁止把 body bullet 壓進 subject 行。"
+policy:
+  allow_implicit_invocation: false

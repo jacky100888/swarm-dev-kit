@@ -1,0 +1,3 @@
+name: cc-async-task-pattern
+description: 當 API/任務可能執行超過 10 秒（批量資料處理、遠程 API 批量調用、全表掃描、跨租戶聚合）時觸發。防止同步接口被網關 30s 超時切斷、用戶重複點擊觸發併發、狀態快取記憶體洩漏等問題。提供非同步任務狀態機標準模板。
+implicit: true

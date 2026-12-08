@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-ui-ux-pro-max"
+  short_description: >-
+    專業級 UI/UX 設計規範，需要高質量介面設計時手動觸發或描述"設計感/專業UI"時自動觸發。覆蓋視覺層次、配色體系、排版節奏、互動微動效、響應式適配等。日常前端開發由 frontend-dev skill + frontend-design 外掛覆蓋。
+policy:
+  allow_implicit_invocation: true

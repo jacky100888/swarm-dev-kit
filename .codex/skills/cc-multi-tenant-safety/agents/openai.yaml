@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-multi-tenant-safety"
+  short_description: >-
+    當程式碼涉及多租戶隔離（TenantContext、tenantId、租戶攔截器/過濾器、X-Tenant-Code）時觸發。防止租戶越權訪問、資料串租戶等安全問題。
+policy:
+  allow_implicit_invocation: true

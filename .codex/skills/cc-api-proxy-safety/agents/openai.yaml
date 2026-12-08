@@ -1,0 +1,6 @@
+interface:
+  display_name: "cc-api-proxy-safety"
+  short_description: "代理/WAF/CDN 響應判定與關鍵詞誤判防護"
+  default_prompt: "Use $cc-api-proxy-safety 檢查代理或網關響應匹配邏輯是否會誤判正常正文。"
+policy:
+  allow_implicit_invocation: true

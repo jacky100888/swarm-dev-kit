@@ -1,0 +1,5 @@
+interface:
+  display_name: "CC Go Dev"
+  short_description: "Go 包結構、錯誤處理、併發與測試規範。"
+policy:
+  allow_implicit_invocation: true

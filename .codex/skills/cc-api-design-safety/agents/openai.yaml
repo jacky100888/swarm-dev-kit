@@ -1,0 +1,3 @@
+name: cc-api-design-safety
+description: 當設計或修改 REST API 響應結構、處理 API 返回值，或生成 Excel/CSV/PDF/對賬文件等下游產物時觸發。防止 API 設計缺陷導致的字段錯位、類型歧義，以及生成產物時關鍵字段缺失但靜默成功的問題。
+implicit: true
