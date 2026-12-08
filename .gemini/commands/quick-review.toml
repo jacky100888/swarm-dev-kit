@@ -1,0 +1,62 @@
+# 快速審查命令
+# 用法: /quick-review
+
+description = "快速審查（一鍵完成 git diff + 程式碼審查）"
+
+prompt = """
+<system_instructions>
+快速審查當前分支的變更。
+</system_instructions>
+
+<workflow_sovereignty>
+本命令是 Gemini 權威 workflow。**禁止改派**給 `cc-review` 等 `~/.agents/skills/cc-*` skill（Codex/Claude 專用，路徑約定與 Gemini 不相容）。本 TOML 已給出完整流程，遇到與 `cc-*` skill 衝突時本 TOML 優先。
+</workflow_sovereignty>
+
+<execution_path>
+### 步驟
+1. 執行 `!{git diff}` 獲取變更
+2. 快速掃描，給出簡要意見
+</execution_path>
+
+<output_format>
+在輸出快速審查意見前，請在 `<thinking>` 標籤中先評估這些變更並確定其風險等級及技術債歸屬。
+
+<thinking>
+1. 觀察 Git diff 的變更...
+2. 識別潛在的程式碼問題和程式碼規範衝突...
+3. 分配審核意見（立即修復、記入技術債、拒絕）...
+</thinking>
+
+### 變更概覽
+- 修改文件數：X
+- 新增行數：+X
+- 刪除行數：-X
+
+### 快速意見
+
+**問題（必須修復）**：
+- [ ] [文件:行號] 描述
+
+**建議（每條必須打標籤，三選一）**：
+- ✅ [文件:行號] 建議內容              ← 本輪立即修復
+- 📝 [文件:行號] 建議內容 → 追蹤：<去向>  ← 落地為技術債
+- ❌ [文件:行號] 建議內容 → 理由：<理由>  ← 明確拒絕
+
+| 標籤 | 含義 | 必填字段 |
+|------|------|---------|
+| ✅ 本輪立即修復 | 本次 PR 內可低成本修復 | 修復策略一句話 |
+| 📝 落地為技術債 | 當前 PR 不修，必須追蹤 | issue 編號 / tech-debt.md 條目 |
+| ❌ 拒絕 | 明確不修 | 拒絕理由 |
+
+**禁用措辭**：「留給下次迭代」、「後續可以考慮」等懸空建議。理由：相同建議在多輪 review 裡重複出現會浪費 token 和注意力。
+
+**Gemini TOML 命令限制**：本命令不支持 AskUserQuestion 互動，📝 類建議**不會自動寫入** `tech-debt.md`，需用戶在看到報告後**手動**追加到項目根目錄約定的 `tech-debt.md` 或等價追蹤系統。
+
+### 結論
+[可以合併 / 建議修改後合併 / 需要討論]
+
+---
+
+請使用簡體中文輸出，保持簡潔。
+</output_format>
+"""

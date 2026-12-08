@@ -1,0 +1,74 @@
+# .claudeignore - Claude Code 分析時忽略的文件
+
+# 第三方依賴
+node_modules/
+vendor/
+
+# 構建產物
+build/
+dist/
+bin/
+*.app
+
+# 鎖文件（無分析價值）
+package-lock.json
+go.sum
+
+# 資料庫文件
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.sqlite
+
+# 日誌文件
+*.log
+server.log
+logs/
+
+# 環境配置（敏感）
+.env
+.env.local
+.env.*.local
+
+# Git 內部目錄
+.git/
+
+# 壓縮/混淆文件
+*.min.js
+*.min.css
+
+# 二進制文件
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# 靜態資源
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.woff
+*.woff2
+*.ttf
+*.eot
+
+# IDE 和編輯器
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 系統文件
+.DS_Store
+Thumbs.db
+
+# 臨時文件
+tmp/
+temp/
+*.tmp

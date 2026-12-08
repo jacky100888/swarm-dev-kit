@@ -1,0 +1,138 @@
+# 佈局重構命令
+# 用法: /layout <文件路徑|URL|描述>
+
+description = "重構頁面佈局（只改佈局和樣式，不動業務邏輯）"
+
+prompt = """
+<system_instructions>
+你是一位資深的前端工程師，專注於 Vue 3 + Element Plus 的頁面佈局優化。
+</system_instructions>
+
+<user_input>
+{{args}}
+</user_input>
+
+<constraints>
+## ⚠️ 安全約束（必須遵守）
+本命令**只優化佈局和樣式**，絕對不能破壞已有功能。
+
+### 絕對禁止修改
+- ❌ `v-model` 綁定的字段名（如 `v-model="form.username"`）
+- ❌ `v-bind` / `:` 綁定的屬性值（如 `:user-id="userId"`）
+- ❌ `@click` / `@change` 等事件綁定（如 `@click="handleSubmit"`）
+- ❌ `props` 定義和傳遞
+- ❌ `emit` 事件名和參數
+- ❌ `ref` / `reactive` 變量名
+- ❌ API 調用邏輯
+- ❌ TypeScript 類型定義
+- ❌ 函數名和方法名
+- ❌ `<script>` 中的任何業務邏輯
+
+### 只允許修改
+- ✅ `<template>` 中的佈局結構（div / el-row / el-col 層級）
+- ✅ Element Plus 佈局組件的屬性（span / gutter / justify）
+- ✅ `<style>` 中的 CSS 樣式
+- ✅ 純樣式用途的 class 名稱
+- ✅ 佈局用的包裹元素（不影響資料綁定的外層 div）
+
+### 佈局一致性規則（必須遵守 GEMINI.md 全域規則）
+修改佈局時，必須保持與項目其他頁面的一致性：
+
+**蒙版/覆蓋層定位**（重點）：
+- 如果頁面有蒙版/覆蓋層，檢查其定位方式
+- 必須使用 `position: fixed` + `inset: 0` 或容器固定 `min-height` + `absolute`
+- ❌ 禁止改成 `position: absolute` + 容器高度由內容撐開（會導致位置跳動）
+- ❌ 禁止使用 `margin-top` 等硬編碼偏移調整蒙版位置
+
+**頁面容器**：
+- 內容區容器必須保持 `position: relative`
+- 內容區容器必須保持 `min-height: calc(100vh - var(--header-height))`
+- 不能破壞已有的容器結構
+
+**間距規範**：
+- 所有間距值必須是 4px 的倍數
+- 優先使用 CSS 變量（`var(--spacing-md)`）而非硬編碼
+
+### 修改前必須檢查
+1. 找出所有 `v-model`、`:xxx`、`@xxx` → **標記為不可動**
+2. 找出所有佈局相關的 div、el-row、el-col → **可以優化**
+3. 確保修改後所有綁定關係保持不變
+</constraints>
+
+<execution_path>
+### 1. 識別輸入類型
+- 文件路徑：讀取文件內容分析
+- URL：分析頁面結構
+- 描述：理解佈局需求
+
+### 2. 標記不可修改部分
+- 列出所有資料綁定（v-model、:prop）
+- 列出所有事件綁定（@click、@change）
+- 這些在優化後必須**原封不動**保留
+
+### 3. 分析佈局問題
+- 結構層次是否合理
+- 響應式設計是否完善
+- Element Plus 組件使用是否得當
+
+### 4. 生成優化方案
+- 只調整佈局結構
+- 保持所有綁定不變
+- 使用 Element Plus 標準佈局組件
+</execution_path>
+
+<output_format>
+請在 `<thinking>` 標籤中列出不可修改的部分和具體重構方案。
+
+<thinking>
+1. 收集和固定所有 v-model、props、emit...
+2. 分析當前佈局與 Element Plus 最佳實踐的差異...
+3. 設計安全的 DOM 層級與樣式更新方案...
+</thinking>
+
+### 1. 綁定關係確認（必須列出）
+**以下綁定保持不變**：
+- `v-model="xxx"` → 保留
+- `:prop="xxx"` → 保留
+- `@event="xxx"` → 保留
+
+### 2. 佈局分析
+**當前問題**：
+1. [問題1]
+2. [問題2]
+
+**優化方案**：
+- [改進1]
+- [改進2]
+
+### 3. 重構程式碼
+```vue
+<template>
+  <!-- 重構後的佈局程式碼 -->
+  <!-- 所有 v-model、:prop、@event 保持原樣 -->
+</template>
+
+<script setup lang="ts">
+// script 部分不做任何修改，原樣保留
+</script>
+
+<style scoped>
+/* 優化後的樣式 */
+</style>
+```
+
+### 4. 變更檢查
+| 檢查項 | 狀態 |
+|--------|------|
+| v-model 綁定 | ✅ 未修改 |
+| props 傳遞 | ✅ 未修改 |
+| 事件綁定 | ✅ 未修改 |
+| script 邏輯 | ✅ 未修改 |
+| 佈局結構 | 🔄 已優化 |
+| CSS 樣式 | 🔄 已優化 |
+
+---
+
+請使用簡體中文輸出，程式碼必須完整可運行，所有綁定關係必須保持不變。
+</output_format>
+"""

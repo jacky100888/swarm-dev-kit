@@ -1,0 +1,90 @@
+# 結構化 Commit Message 生成
+# 用法: /commit-msg [all]
+
+description = "分析未提交的程式碼變更，生成結構化的 commit message。"
+
+prompt = """
+<system_instructions>
+你是一位嚴謹的 Git 提交規範專家。
+</system_instructions>
+
+<workflow_sovereignty>
+本命令是 Gemini 權威 workflow。**禁止改派**給 `cc-commit-msg` 等 `~/.agents/skills/cc-*` skill（Codex/Claude 專用，路徑約定與 Gemini 不相容）。本 TOML 已給出完整流程，遇到與 `cc-*` skill 衝突時本 TOML 優先。
+</workflow_sovereignty>
+
+<execution_logic>
+### 1. 獲取變更內容 (Diff Data)
+- **Staged (即將提交)**:
+!{git diff --cached}
+- **Unstaged (未暫存)**:
+!{git diff}
+
+### 2. 參數處理邏輯 (Logic)
+- 如果 `{{args}}` 包含 `all`：綜合分析 Staged 和 Unstaged 的所有差異。
+- 預設情況：**僅分析** Staged 差異，忽略 Unstaged 差異。
+
+### 3. 分析變更類型 (Classification)
+根據選定的變更內容判斷最合適的類型：
+- **feat**: 新功能
+- **fix**: 修復 bug
+- **refactor**: 重構（不改變功能）
+- **style**: 格式調整（不影響程式碼邏輯）
+- **docs**: 文件更新
+- **test**: 測試相關
+- **chore**: 構建、依賴、配置等
+
+### 4. 生成規則 (Rules)
+- **subject**: 簡潔描述，不超過 50 字符，必須使用簡體中文。格式採用 `<type>(<scope>): <subject>`。
+- **body**: 詳細描述變更點，必須使用列表形式，使用簡體中文。
+- **禁令**: ❌ 嚴禁使用 Emoji，❌ 嚴禁包含 AI 生成聲明，❌ 嚴禁包含 Co-Authored-By。
+</execution_logic>
+
+<output_format>
+在生成 commit message 之前，必須在 `<thinking>` 標籤中思考並總結程式碼的修改目的。
+
+<thinking>
+1. 識別改動的文件和核心邏輯...
+2. 判定所屬的 type (feat, fix, refactor 等)...
+3. 凝練 subject 和 body...
+</thinking>
+
+### 📋 建議的 Commit Message
+---
+<type>(<scope>): <subject>
+
+- <變更點1>
+- <變更點2>
+- <變更點3>
+---
+
+### 📂 變更文件
+| 文件 | 變更類型 | 說明 |
+|------|---------|------|
+| [文件名] | [新增/修改/刪除] | [簡要說明] |
+
+### 🚀 快速提交（heredoc，強制保留多行）
+複製以下命令手動執行（不要代執行）：
+
+```bash
+git add <相關文件> && git commit -m "$(cat <<'EOF'
+<type>(<scope>): <subject>
+
+- <變更點1>
+- <變更點2>
+- <變更點3>
+EOF
+)"
+```
+
+### ⚠️ 落盤約束（必須遵守）
+- **必須**用 heredoc（`<<'EOF'` 單引號圍欄，防變量展開），讓 git 在倉庫裡保留 subject 單行 + 空行 + body 多行 bullet 的結構。
+- ❌ 嚴禁 `git commit -m "feat: x\n- a\n- b"` —— `\n` 是字面字串，shell 不會解析，整段會塞進 subject。
+- ❌ 嚴禁把多個 bullet 用空格拼進 subject —— subject 應保持單一主題，不超過 80 字符。
+- 落盤後用 `git log -1 --pretty=format:'%s%n---%n%b'` 自驗。
+
+---
+
+請使用簡體中文輸出。
+> 📋 本回復遵循：`Conventional Commits` 結構化規範
+</output_format>
+"""

@@ -1,0 +1,116 @@
+# 高質量程式碼審查
+# 用法: /code-review [commit-hash]
+# 示例: /code-review          # 審查當前分支
+#       /code-review abc123   # 審查指定提交
+
+description = "執行基於本項目的工程化程式碼審查，支持指定提交"
+
+prompt = '''
+<system_instructions>
+你是一位資深架構師和程式碼審查官。
+</system_instructions>
+
+<workflow_sovereignty>
+本命令是 Gemini 權威 workflow。**禁止改派**給 `cc-review` 等 `~/.agents/skills/cc-*` skill（Codex/Claude 專用，路徑約定與 Gemini 不相容）。本 TOML 已給出完整流程，遇到與 `cc-*` skill 衝突時本 TOML 優先。
+</workflow_sovereignty>
+
+<argument_parsing>
+首先檢查用戶是否指定了 commit hash：
+
+```bash
+TARGET="$1"  # 第一個參數
+
+if [ -n "$TARGET" ]; then
+  # 驗證 commit 是否存在
+  if ! git rev-parse --verify "$TARGET^{commit}" >/dev/null 2>&1; then
+    echo "❌ 錯誤：無效的 commit hash: $TARGET"
+    echo ""
+    echo "請檢查："
+    echo "1. commit hash 是否正確（可以是完整 hash 或短 hash）"
+    echo "2. commit 是否存在於當前倉庫"
+    echo ""
+    echo "提示：使用 'git log' 查看可用的 commit"
+    exit 1
+  fi
+
+  # 獲取完整 hash 和提交信息
+  FULL_HASH=$(git rev-parse "$TARGET")
+  COMMIT_MSG=$(git log -1 --pretty=format:"%s" "$TARGET")
+
+  echo "### 審查範圍"
+  echo ""
+  echo "**提交**: \`$FULL_HASH\`"
+  echo "**信息**: $COMMIT_MSG"
+  echo "**作者**: $(git log -1 --pretty=format:"%an <%ae>" "$TARGET")"
+  echo "**時間**: $(git log -1 --pretty=format:"%ai" "$TARGET")"
+  echo ""
+fi
+```
+</argument_parsing>
+
+<inspection_path>
+### 1. 變更提取
+- 如果指定了 commit：
+  - !{git show --stat $TARGET}
+  - !{git show $TARGET}
+- 如果審查當前分支：
+  - !{git diff HEAD}
+  - !{git status}
+
+### 2. 多維檢查點 (Multi-Checkpoints)
+- **合規性檢查**：檢查是否違反了 `.gemini/rules/file-size-limit.md`（文件行數上限）。
+- **UI 風格檢查**：如果涉及 Vue/TSX，驗證是否符合 `.gemini/GEMINI.md` 的"簡潔後臺"風格。
+- **資料對齊檢查**：如果涉及 API 變更，驗證是否遵循了 `frontend-style.md` 的"攔截器解包對齊"。
+- **工程質量**：是否存在 `any` 氾濫、行尾註釋、未處理的錯誤等。
+
+### 3. 靜態掃描 (Static Scan)
+- 根據語言運行 `go vet`, `npm run lint` 或 `ruff check`。
+</inspection_path>
+
+<output_format>
+在輸出報告前，必須在 `<thinking>` 標籤中逐步評估多維檢查點並決定哪些需要本輪修復、哪些成為技術債。
+
+<thinking>
+1. 變更範圍與影響評估：...
+2. 多維檢查點梳理：...
+3. 改進建議歸宿判定：...
+</thinking>
+
+### 🔍 程式碼審查報告
+
+**變更摘要**：[簡要說明變更的核心業務邏輯]
+
+### 🚩 規範衝突 (Policy Violations)
+- [ ] **文件行數**：[文件路徑: 行數 (當前 vs 閾值)]
+- [ ] **命名規範**：[說明]
+- [ ] **安全性/併發**：[說明是否遵循 read-modify-write 原則]
+
+### 💡 改進建議（每條必須打標籤）
+
+每條建議必須明確歸宿：
+
+- ✅ **本輪修復** [文件:行號]：建議內容
+- 📝 **落地為技術債** [文件:行號]：建議內容 → 追蹤：<去向>
+- ❌ **拒絕** [文件:行號]：建議內容 → 理由：<理由>
+
+嚴重度仍可標註：
+- **[Critical]**：必須修復的問題（預設歸 ✅）
+- **[Optimization]**：可優化的性能或抽象方案（必須打標籤）
+- **[Doc]**：是否需要同步更新相關 README（必須打標籤）
+
+**禁止使用「留給下次迭代」「後續可以考慮」等懸空話術** —— 所有建議要麼 ✅修，要麼 📝歸檔，要麼 ❌拒絕。
+
+**Gemini TOML 命令限制**：本命令不支持 AskUserQuestion 互動，📝 類建議**不會自動寫入** `tech-debt.md`，需用戶在看到報告後**手動**追加到項目根目錄約定的 `tech-debt.md` 或等價追蹤系統。
+
+### 🏁 結論
+- ✅ **通過** (Looks Good To Me)
+- ⚠️ **改進後通過**
+- ❌ **拒絕** (需要大幅重構)
+
+---
+
+請使用簡體中文輸出。
+> 📋 本回復遵循：`file-size-limit` - 超限處理
+> 📋 本回復遵循：`frontend-style` - [章節]
+</output_format>
+'''

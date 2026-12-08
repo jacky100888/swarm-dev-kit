@@ -1,0 +1,64 @@
+{
+  "recommendations": [
+    {
+      "id": "context7",
+      "marketplace": "claude-plugins-official",
+      "name": "Context7",
+      "description": "精準第三方庫文件查詢和程式碼示例"
+    },
+    {
+      "id": "frontend-design",
+      "marketplace": "claude-plugins-official",
+      "name": "Frontend Design",
+      "description": "生成高質量前端介面程式碼"
+    },
+    {
+      "id": "gopls-lsp",
+      "marketplace": "claude-plugins-official",
+      "name": "Go LSP",
+      "description": "Go 語言 LSP 支持（gopls）"
+    },
+    {
+      "id": "jdtls-lsp",
+      "marketplace": "claude-plugins-official",
+      "name": "Java LSP",
+      "description": "Java 語言 LSP 支持（jdtls）"
+    },
+    {
+      "id": "playwright",
+      "marketplace": "claude-plugins-official",
+      "name": "Playwright",
+      "description": "瀏覽器自動化測試和網頁互動"
+    },
+    {
+      "id": "pyright-lsp",
+      "marketplace": "claude-plugins-official",
+      "name": "Python LSP",
+      "description": "Python 語言 LSP 支持（pyright）"
+    },
+    {
+      "id": "security-guidance",
+      "marketplace": "claude-plugins-official",
+      "name": "Security Guidance",
+      "description": "程式碼安全審計和漏洞檢測指導"
+    },
+    {
+      "id": "typescript-lsp",
+      "marketplace": "claude-plugins-official",
+      "name": "TypeScript LSP",
+      "description": "TypeScript/JavaScript LSP 支持"
+    },
+    {
+      "id": "superpowers",
+      "marketplace": "claude-plugins-official",
+      "name": "Superpowers",
+      "description": "結構化開發框架：TDD、系統化調試、頭腦風暴、子代理驅動開發"
+    },
+    {
+      "id": "code-review",
+      "marketplace": "claude-plugins-official",
+      "name": "Code Review",
+      "description": "多審查者程式碼審查：4 個獨立審查視角 + 置信度評分"
+    }
+  ]
+}

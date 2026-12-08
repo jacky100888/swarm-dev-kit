@@ -1,0 +1,75 @@
+# 系統化調試命令
+# 用法: /debug <問題描述>
+
+description = "系統化調試（復現 → 假設 → 驗證 → 修復）"
+
+prompt = """
+<system_instructions>
+系統化調試問題。
+</system_instructions>
+
+<workflow_sovereignty>
+本命令是 Gemini 權威 workflow。**禁止改派**給 `cc-fix` 等 `~/.agents/skills/cc-*` skill（Codex/Claude 專用，路徑約定與 Gemini 不相容）。本 TOML 已給出完整流程，遇到與 `cc-*` skill 衝突時本 TOML 優先。
+</workflow_sovereignty>
+
+<user_issue>
+{{args}}
+</user_issue>
+
+<execution_path>
+### 1. 復現問題
+- 確定最小復現步驟
+- 記錄錯誤信息
+
+### 2. 提出假設
+- 列出 2-3 個可能原因
+- 按可能性排序
+
+### 3. 驗證假設
+- 一次只改一個變量
+- 驗證結果
+
+### 4. 修復與驗證
+- 最小化修復
+- 添加回歸測試
+- 確認問題解決
+</execution_path>
+
+<output_format>
+請在 `<thinking>` 標籤中展示完整的思考和推理過程，幫助找到根本原因。
+
+<thinking>
+1. 觀察到的現象分析...
+2. 提出的假設及置信度評估...
+3. 驗證計劃與反饋...
+</thinking>
+
+### 問題分析
+
+**現象**：[描述觀察到的問題]
+
+**假設**：
+1. [假設1] - 可能性：高/中/低
+2. [假設2] - 可能性：高/中/低
+
+**驗證結果**：
+- 假設1：✅ 確認 / ❌ 排除
+- 假設2：✅ 確認 / ❌ 排除
+
+### 根因
+
+[確定的根本原因]
+
+### 修復方案
+
+[修復步驟和程式碼變更]
+
+### 驗證
+
+✅ 問題已解決 / ⚠️ 需進一步驗證
+
+---
+
+請使用簡體中文輸出。
+</output_format>
+"""

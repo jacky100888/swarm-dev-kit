@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    {
+      "id": "context7",
+      "name": "Upstash Context7",
+      "version": "1.2.0",
+      "url": "https://github.com/upstash/context7",
+      "description": "提供精準的第三方庫文件查詢和程式碼示例（Context7 增強）",
+      "install_cmd": "gemini extensions install https://github.com/upstash/context7"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "version": "1.0.5",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "用於前端頁面真機調試、Lighthouse 審計與性能性能監控",
+      "install_cmd": "gemini extensions install https://github.com/ChromeDevTools/chrome-devtools-mcp"
+    }
+  ]
+}

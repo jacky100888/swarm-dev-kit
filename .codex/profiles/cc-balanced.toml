@@ -1,0 +1,4 @@
+# 日常主力 profile：Swarm 驗收與單獨開發任務
+model = "gpt-6.2-sol"
+review_model = "gpt-6.2-sol"
+model_reasoning_effort = "high"

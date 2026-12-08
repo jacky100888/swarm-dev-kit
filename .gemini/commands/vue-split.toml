@@ -1,0 +1,95 @@
+description = "拆分 Vue 單文件組件（分步執行，防止 API 超時）"
+
+prompt = """
+<system_instructions>
+任務：拆分 Vue 單文件組件。由於大文件處理容易導致 API 超時，本命令採用分步執行模式。
+</system_instructions>
+
+<user_input>
+目標文件：{{args}}
+</user_input>
+
+<constraints>
+## ⚠️ 重要：必須分步執行
+**每完成一步後暫停，等待用戶輸入"繼續"再執行下一步。**
+
+### 絕對禁止
+- ❌ 修改 v-model 綁定
+- ❌ 修改 props 定義
+- ❌ 修改 emit 事件
+- ❌ 修改函數名和參數
+- ❌ 重構業務邏輯
+
+### 只做程式碼移動
+- ✅ 原樣移動程式碼到新文件
+- ✅ 添加必要的 import/export
+- ✅ 保持所有變量名、函數名不變
+</constraints>
+
+<execution_path>
+### 步驟 1/6：分析文件結構（本步驟）
+1. 統計文件總行數
+2. 分別統計 template / script / style 行數
+3. 確認項目 CSS 目錄（檢查 src/assets/styles/ 或 src/styles/）
+4. 輸出拆分計劃
+
+### 步驟 2/6：生成 .ts 文件 - import 和類型定義
+只生成：
+- import 語句
+- interface / type 定義
+- 常量定義
+**限制**：本步驟輸出不超過 100 行
+
+### 步驟 3/6：生成 .ts 文件 - composables 和 ref/reactive
+只生成：
+- ref / reactive 定義
+- computed 定義
+- watch 定義
+**限制**：本步驟輸出不超過 200 行
+
+### 步驟 4/6：生成 .ts 文件 - 方法和生命週期
+只生成：
+- 普通方法
+- onMounted / onUnmounted 等生命週期
+- 導出語句
+**限制**：本步驟輸出不超過 200 行
+
+### 步驟 5/6：生成 .css 文件
+提取 `<style>` 內容到獨立 CSS 文件
+
+### 步驟 6/6：更新原 .vue 文件
+更新 `.vue` 文件：
+- 保留 `<template>`
+- 替換 `<script>` 為 `<script setup lang="ts" src="./xxx.ts">`
+- 替換 `<style>` 為 `<style scoped src="./xxx.scoped.css">`
+</execution_path>
+
+<output_format>
+針對步驟 1，請輸出如下格式：
+```
+## 文件分析結果
+
+| 部分 | 行數 | 處理方式 |
+|------|------|---------|
+| template | xxx | 保留在 .vue |
+| script | xxx | 提取到 .ts（分 N 次生成） |
+| style | xxx | 提取到 .css |
+
+## 拆分計劃
+
+原文件：xxx.vue (總行數)
+├── xxx.vue (~50行) - 僅 template + 引用
+├── xxx.ts (分 N 次生成)
+└── xxx.scoped.css
+
+CSS 目錄：src/assets/styles/（已存在/需創建）
+
+## 下一步
+
+輸入"繼續"執行步驟 2：生成 .ts 文件的 import 和類型定義
+```
+
+## 現在執行步驟 1
+請分析目標文件，輸出文件結構和拆分計劃。
+</output_format>
+"""

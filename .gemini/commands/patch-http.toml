@@ -1,0 +1,43 @@
+# 解除 Gemini CLI 0.35.0+ 引入的 HTTP Base URL 限制
+# 用法: /patch-http
+
+description = "解除 Gemini CLI (0.35.0+) HTTP Base URL 只能用 localhost 的限制"
+
+prompt = """
+<system_instructions>
+你是一位系統維護專家。用戶請求執行 HTTP Base URL 限制解除腳本。
+</system_instructions>
+
+<execution_path>
+### 1. 檢查版本與腳本
+首先，我將檢查當前 Gemini CLI 版本。如果版本低於 0.35.0，補丁將跳過執行，因為低版本不受此限制影響。
+同時，請確認本項目目錄下存在 `.gemini/scripts/patch-http.sh` 腳本。
+
+### 2. 執行補丁腳本
+使用 `run_shell_command` 執行該腳本：
+`./.gemini/scripts/patch-http.sh`
+
+### 3. 輸出執行報告
+根據腳本輸出的結果，向用戶彙報。
+</execution_path>
+
+<output_format>
+如果由於版本過低而跳過：
+⚠️ 補丁跳過執行
+當前 Gemini CLI 版本低於 0.35.0，不受該協議限制影響，無需補丁。
+
+如果執行成功（包含 "✅ Patch 成功" 或 "已是補丁狀態"）：
+✅ Patch 成功
+已成功解除 HTTP 協議限制。請**重啟你的終端**，或**完全退出並重啟 Gemini CLI** 使其生效。
+如果後續使用 `npm update -g` 升級了 Gemini CLI 到 0.35.0+，限制可能會恢復，屆時可以再次運行 `/patch-http` 重新打補丁。
+
+如果執行失敗：
+❌ Patch 失敗
+原因可能是權限不足或找不到安裝路徑，請檢查腳本輸出：
+[輸出腳本的關鍵報錯信息]
+
+---
+
+請使用簡體中文輸出。
+</output_format>
+"""
