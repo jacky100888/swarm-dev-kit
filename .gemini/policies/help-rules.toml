@@ -1,0 +1,6 @@
+# 針對 CLI Help Agent 的放行
+[[rule]]
+toolName = "get_internal_docs"
+decision = "allow"
+priority = 100
+description = "允許 CLI Help Agent 讀取內部幫助文件"
