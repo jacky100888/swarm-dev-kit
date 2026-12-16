@@ -9,7 +9,7 @@
 
 版本：v2.0
 作者：Jacky
-更新：2026-11-26
+更新：2026-12-16
 
 ---
 
@@ -20,14 +20,13 @@
 
 ---
 
-## Antigravity Swarm 四階段多模型協作工作流 (Co-Developer Role)
+## Swarm 協同開發
 
-在 Swarm 任務中，**Gemini（`gemini-4-neon` high）** 擔任 **協同開發者**（指揮由 Grok、規格與開發主力由 Claude、驗收由 Codex）：
+Lulu 以 GPT-6.3 Astra 統籌與彙整，日常 High，重大任務才用 Ultra。同一角色處理同一任務時優先延續對話。依目標、風險、額度與可用性分工，保留成員預設。
+需要規格時優先交 Claude-Spec。Codex-Dev 主責核心與整合，Gemini-Dev 可協作 frontend、低風險功能與文件。UI 優先沿用設計或使用 Stitch，Astra 可補位。實作後以瀏覽器驗證。
+修 bug 先寫能重現的失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪測過。由 Claude-Accept 獨立驗收，無法執行時由 Grok-QA 備援。高風險或風險不明加 Daybreak-Red 一次。退件須可重現，複驗涵蓋受影響路徑。
 
-- **負責範圍**：frontend、契約清楚的低風險後端（CRUD、查詢 API、報表匯出、獨立背景工作）及其測試與文件。
-- **不做**：權限、金流、併發、DB schema／migration；共用型別、schema、路由、設定、套件清單歸 Claude。
-- **交接**：只改分配給自己的檔案，依 `docs/specs/<feature>.spec.md` 實作，回報變更檔案與真實測試輸出（寫入 `docs/specs/<feature>.impl.md`）；契約有問題時回報指揮。
-- 單獨使用（非 Swarm 任務）時，照一般工作規則進行。完整流程見 `swarm-workflow` 技能。
+Gemini-Dev 只修改分配的檔案，交接變更與實測結果。遇到契約問題回報 Lulu。詳見 `swarm-workflow`。
 
 ---
 

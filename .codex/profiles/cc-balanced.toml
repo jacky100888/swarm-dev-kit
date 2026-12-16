@@ -1,4 +1,4 @@
-# 日常主力 profile：Swarm 驗收與單獨開發任務
-model = "gpt-6.2-sol"
-review_model = "gpt-6.2-sol"
+# 日常主力 profile：Swarm 日常開發與協調
+model = "gpt-6.3-astra"
+review_model = "gpt-6.3-astra"
 model_reasoning_effort = "high"

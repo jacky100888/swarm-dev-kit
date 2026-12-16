@@ -5,6 +5,8 @@ description: 結構化新功能交付工作流，適用於顯式 new feature、�
 
 # New Feature
 
+在 Swarm 分工中，只實作已分配的範圍，沿用現有契約。新 UI 優先使用 Stitch，Astra 可補位，實作後用瀏覽器驗證。改共用檔先列呼叫端，合併後同輪測過。自審後仍須獨立驗收。以下完整流程適用於單獨開發。
+
 > **流程主權聲明**：本技能是用戶顯式調用的完整工作流，擁有從需求到實現的全流程控制權。
 > 禁止在本流程執行期間調用 `superpowers:brainstorming`、`superpowers:writing-plans` 或任何會接管設計/實現流程的外部 skill。
 > 設計文件必須寫入 `.codex/tasks/`，不得寫入 `docs/superpowers/` 或其他路徑。

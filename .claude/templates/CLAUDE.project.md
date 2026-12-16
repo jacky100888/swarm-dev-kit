@@ -177,10 +177,8 @@ mysql -u root -p [資料庫名]
 
 ---
 
-## 多模型 Swarm 協作約定 (Grok → Claude → Claude+Gemini → Codex)
+## Swarm 協作約定
 
-本專案採用 Antigravity Swarm 四階段開發工作流：
-1. **Stage 1（Grok 指揮）**：拆解任務、判斷風險等級、列出檔案分工。
-2. **Stage 2（Claude 技術文件）**：複雜功能或架構變更先產出 `docs/specs/<feature>.spec.md`（DB Schema、API 契約、檔案分工與行數預算、驗收標準）。
-3. **Stage 3（開發）**：Claude 做核心與高風險部分，Gemini 做 frontend、低風險後端、測試與文件；不改同一檔案，合併後測試並輸出 `docs/specs/<feature>.impl.md`。
-4. **Stage 4（Codex 驗收）**：單一關審查契約與邊界反例，僅權限、金流、migration、併發加紅隊；輸出 `docs/specs/<feature>.verify.md`，退件只複驗未通過項目。
+Lulu 以 GPT-6.3 Astra 統籌與彙整，日常 High，重大任務才用 Ultra。同一角色處理同一任務時優先延續對話。依目標、風險、額度與可用性分工，保留成員預設。
+需要規格時優先交 Claude-Spec。Codex-Dev 主責核心與整合，Gemini-Dev 可協作 frontend、低風險功能與文件。UI 優先沿用設計或使用 Stitch，Astra 可補位。實作後以瀏覽器驗證。
+修 bug 先寫能重現的失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪測過。由 Claude-Accept 獨立驗收，無法執行時由 Grok-QA 備援。高風險或風險不明加 Daybreak-Red 一次。退件須可重現，複驗涵蓋受影響路徑。

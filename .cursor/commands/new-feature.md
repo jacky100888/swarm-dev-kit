@@ -1,9 +1,9 @@
 ---
-description: 功能開發（Swarm Stage 3 - 開發者：依據 Claude 技術規格實作功能、跑測試並輸出交接證據）
+description: 依據需求與契約實作、測試並交付驗收證據
 argument-hint: "[功能描述 或 docs/specs/<feature>.spec.md 路徑]"
 ---
 
-> **Swarm Stage 3（開發）**：由 Claude（主力，`claude-opus-5-5`）與 Gemini（協同，`gemini-4-neon`）執行，只改分配給自己的檔案。
+> 依 `swarm-workflow` 分工。核心與整合優先交 Codex-Dev，Gemini-Dev 可協作，只改分配給自己的檔案。新 UI 優先用 Stitch，Astra 可補位，保留設計依據並用瀏覽器驗證。
 
 功能需求或規格路徑：「$ARGUMENTS」
 
@@ -12,8 +12,8 @@ argument-hint: "[功能描述 或 docs/specs/<feature>.spec.md 路徑]"
 ## 執行流程
 
 ### 第 1 步：讀取技術規格與既有程式碼
-1. 若 `docs/specs/` 下已有 Claude（Stage 2）產出的 `.spec.md`，**必須先完整讀取該規格書**，以其 API 契約、DB Schema、檔案拆分表與 Acceptance Criteria 為唯一實作依據。
-2. 若尚未有 `.spec.md` 且任務涉及 3+ 檔案或跨模組變更，先按 Stage 2 標準產出簡要規格與拆解計畫。
+1. 先讀既有需求與規格，核對 API、DB schema、分工和驗收條件。
+2. 有契約缺口時先釐清，必要時交 Claude-Spec。改共用檔先列呼叫端及受影響的畫面、API 或帳本。
 3. 讀取受影響的既有程式碼，確認統一回應格式、錯誤處理與命名風格。
 
 ### 第 2 步：防禦性實作（嚴格遵守約束）
@@ -22,7 +22,8 @@ argument-hint: "[功能描述 或 docs/specs/<feature>.spec.md 路徑]"
 - **禁止掩蓋錯誤**：嚴禁修改既有測試來適配錯誤程式碼；嚴禁開啟全域放行開關（如 `skipLibCheck`、`-DskipTests`、`@ts-nocheck`）。
 - **作者署名**：新增檔案頭註解統一使用 `Jacky`（如 `@author Jacky`）；git commit 嚴禁添加 `Co-Authored-By` 或 AI 署名。
 
-### 第 3 步：自癒驗證與交接證據輸出（供 Stage 4 驗收）
+### 第 3 步：測試並交付獨立驗收
+合併後同輪測過共用檔各呼叫端，再交 Claude-Accept 或備援獨立驗收。
 1. 在終端機實際執行編譯、Linter 與單元測試（如 `go test ./...`、`mvn test`、`npm run build`），若失敗則自癒修復至綠燈。
 2. 輸出（或寫入 `docs/specs/<feature>.impl.md`）以下結構化交接清單：
    - **【變更檔案與行數檢查表】**

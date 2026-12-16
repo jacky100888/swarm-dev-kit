@@ -1,6 +1,6 @@
 interface:
   display_name: "cc-swarm-workflow"
   short_description: >-
-    Antigravity Swarm 四階段多模型協作工作流（Grok 指揮 → Claude 規格 → Claude+Gemini 開發 → Codex 單一驗收）的標準產物契約與交接規範。
+    Lulu 以 GPT-6.3 Astra 統籌 Swarm 開發、UI、測試與獨立驗收，依任務風險分工。
 policy:
   allow_implicit_invocation: true

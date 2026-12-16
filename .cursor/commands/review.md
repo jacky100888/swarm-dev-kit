@@ -1,10 +1,10 @@
 ---
-description: 程式碼驗收（Swarm Stage 4 - Codex 單一關：架構契約 + 邊界反例；高風險加紅隊）
+description: Swarm 獨立驗收（架構契約、邊界反例與高風險加驗）
 allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git show:*), Bash(git rev-parse:*), Read, Glob, Grep
-argument-hint: "[full|quick|security|grok] [commit-hash] 預設 full 執行全量驗收"
+argument-hint: "[full|quick|security|backup|grok] [commit-hash] 預設 full"
 ---
 
-> **Swarm Stage 4（Codex 單一關驗收）**：對照 Stage 2 技術規格（`.spec.md`）與 Stage 3 程式碼變更（`git diff` / `.impl.md`），執行契約審查與邊界反例審查，不改碼。
+> 依 `swarm-workflow` 由 Claude-Accept 獨立驗收，無法執行時由 Grok-QA 備援。對照需求、契約、實際 diff 和測試輸出，不改碼。確認修 bug 有先失敗再轉綠的證據，共用檔的呼叫端已合併同輪測過。
 
 參數值：「$ARGUMENTS」
 
@@ -13,16 +13,16 @@ argument-hint: "[full|quick|security|grok] [commit-hash] 預設 full 執行全�
 ## 審查模式
 
 - `/review` 或 `/review full` → **全量驗收**（架構契約 + 邊界反例）
-- `/review quick` → 快速 diff 與阻斷性問題結論
-- `/review security` → 高風險加驗（權限、金流、migration、併發；只看高風險 diff）
-- `/review grok` → Grok 備援驗收（Codex 額度用完）或點名複核
+- `/review quick` → 快速檢視，不取代必要驗收
+- `/review security` → 權限、金流、schema migration、併發或風險不明時，加 Daybreak-Red 一次，只提供相關 diff
+- `/review backup`（相容舊別名 `/review grok`）→ Grok-QA 備援或 Jacky 點名複核。沿用角色的現有模型，無須 Grok 訂閱。
 
 ---
 
 ## 驗收檢查清單
 
 ### A. 架構與契約 (Architecture & API Contract)
-1. **規格與契約對齊**：是否 100% 符合 `docs/specs/<feature>.spec.md` 的 API 路徑、Request/Response 結構、統一回應包裝與分頁格式？有無用前端臨時相容掩蓋後端格式失配？
+1. **規格與契約對齊**：是否符合已確認的需求與契約（如 `docs/specs/<feature>.spec.md`）中的 API 路徑、Request/Response 結構、統一回應包裝與分頁格式？有無用前端臨時相容掩蓋後端格式失配？
 2. **防禦性規範與行數限制**：
    - 單檔有效行數是否控制在硬限制內（Java ≤ 300 / Go ≤ 400 / Vue·TSX ≤ 200 / TS·JS·Python ≤ 300）？
    - 是否存在 `TODO` / `MVP` 佔位符、被竄改的測試、或全域放行開關（`skipLibCheck`、`-DskipTests`）？
@@ -39,7 +39,7 @@ argument-hint: "[full|quick|security|grok] [commit-hash] 預設 full 執行全�
 ## 輸出格式（可同步寫入 `docs/specs/<feature>.verify.md`）
 
 ```markdown
-# 驗收報告 (Swarm Stage 4)
+# 驗收報告
 
 - **總體結論**：`APPROVED` 或 `REJECTED`（退回原開發者）
 
@@ -49,6 +49,6 @@ argument-hint: "[full|quick|security|grok] [commit-hash] 預設 full 執行全�
 ## 2. 邊界與反例結論 (`PASS` / `FAIL`)
 - [列出構造的反例觸發路徑、`檔案路徑:行號`、風險等級 (P0/P1/P2) 與最小修復程式碼建議]
 
-## 3. 退回重工清單（若 REJECTED；修正後只複驗這些項目）
+## 3. 可重現的退件與回歸（附測試或操作、預期與實際結果，無法重現則列建議。原開發者修正後，複驗失敗項目與直接影響的路徑，依風險擴大回歸）
 1. `[P0] path/to/file:L123` — 問題描述與具體修正指令
 ```

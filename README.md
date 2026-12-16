@@ -6,8 +6,8 @@
 **Multi-Model Swarm Workflow & Defensive AI Coding Config Kit**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](https://github.com/jacky100888/swarm-dev-kit/releases)
-[![Platforms](https://img.shields.io/badge/platforms-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Gemini%20%7C%20Cursor%20%7C%20Copilot-purple.svg)](#支援平台與模型建議--supported-platforms--models)
+[![Version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](.claude-plugin/plugin.json)
+[![Platforms](https://img.shields.io/badge/platforms-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Gemini%20%7C%20Cursor%20%7C%20Copilot-purple.svg)](#2-supported-platforms--models)
 
 [繁體中文](#繁體中文介紹) · [English](#english-overview)
 
@@ -18,32 +18,17 @@
 ## 繁體中文介紹
 
 `swarm-dev-kit` 不是零散的提示詞集合，而是一套面向**多模型協作工程**的可維護配置系統。
-它將 **Antigravity Swarm 四階段工作流** 與 **防禦性工程規範（Rules / Skills / Slash Commands）** 統一封裝，一次維護即可自動同步到六大主流 AI 開發工具（Antigravity CLI、Claude Code、Codex、Gemini CLI、Cursor、GitHub Copilot）。
+它將 **依風險分工的 Swarm 工作流** 與 **防禦性工程規範（Rules / Skills / Slash Commands）** 統一封裝，一次維護即可自動同步到六大主流 AI 開發工具（Antigravity CLI、Claude Code、Codex、Gemini CLI、Cursor、GitHub Copilot）。
 
-### 1. Antigravity Swarm 四階段多模型工作流
+### 1. Swarm 工作流
 
-讓每個模型專注在自己最強的環節，透過明確的**產物契約（Artifact Contract）**交接，避免單一模型上下文膨脹與盲點：
+以 [Swarm 規則](.claude/skills/swarm-workflow/SKILL.md) 為準。Lulu 以 GPT-6.3 Astra 統籌，日常 High，重大任務才用 Ultra。同一任務優先延續對話，依難度、風險、額度與可用性分工。簡單修改可由一人實作。
 
-```text
-使用者需求 (User Request)
-   │
-   ▼
-[Stage 1] 指揮協調者 (Coordinator) ── Grok (grok-4.7)
-   │  拆解任務、判斷風險等級、檔案分工
-   ▼
-[Stage 2] 技術文件與規格 (Architect) ── Claude (claude-opus-5-5[1m]；大型新系統用 claude-fable-5-2)
-   │  產出 docs/specs/<feature>.spec.md（DB Schema、API 契約、檔案分工與行數預算、Acceptance Criteria）
-   ▼
-[Stage 3] 開發 (Developers)
-   ├── 主力：Claude (claude-opus-5-5) ── 核心邏輯、整合、DB/migration、權限/金流/併發
-   └── 協同：Gemini (gemini-4-neon) ──── frontend、低風險後端、測試、文件
-   │  不改同一檔案；合併後測試，產出 docs/specs/<feature>.impl.md
-   ▼
-[Stage 4] 單一關驗收 (Single-Gate QA) ── Codex (gpt-6.2-sol)；高風險加紅隊 (gpt-daybreak-blue-latest)
-   │  產出 docs/specs/<feature>.verify.md（FAIL 退回原開發者，只複驗未通過項目）
-   ▼
-最終交付 (Verified Delivery)
-```
+- **設計**　有契約或架構需求時優先交 Claude-Spec。新 UI 優先由 Gemini-Design 使用 Stitch，既有設計可沿用，Astra 可補位。實作後以瀏覽器驗證。
+- **開發**　Codex-Dev 主責核心與整合，Gemini-Dev 可協作低風險功能及文件。修 bug 先寫失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪驗證。
+- **驗收**　Claude-Accept 獨立驗收，無法執行才由 Grok-QA 備援。Grok-QA 是角色名稱，無須 Grok 訂閱。權限、金流、schema migration、併發或風險不明時加 Daybreak-Red 一次。退件限可重現問題，由原開發者修正，複驗失敗項目及直接受影響的路徑。
+
+在 Mac 手動使用 Codex 時，日常可執行 `codex -p cc-balanced`，重大任務可執行 `codex -p cc-deep`。安裝不改個人預設模型，也不會自動建立團隊或切換正在使用的對話。
 
 ### 2. 核心防禦性工程底線
 
@@ -106,13 +91,14 @@ cd swarm-dev-kit
 
 ### 4. 內建工作流指令與 24 個專項 Skills
 
-| 指令 | 對應階段 | 用途說明 |
-| :--- | :--- | :--- |
-| `/swarm` | 全流程 | 啟動 Grok → Claude → Claude+Gemini → Codex 四階段完整調度 |
-| `/design doc` | Stage 2 (Claude) | 產出 `docs/specs/<feature>.spec.md` 技術規格書與 API 契約 |
-| `/new-feature` | Stage 3 (Claude+Gemini) | 依 `.spec.md` 實作功能、跑測試並產出 `docs/specs/<feature>.impl.md` |
-| `/review [full\|quick\|security\|grok]` | Stage 4 (Codex) | 單一關審查契約與邊界反例（高風險加紅隊），產出 `.verify.md` |
-| `/requirement` / `/fix` / `/optimize` / `/commit-msg` / `/project-init` / `/project-scan` | 通用工程 | 需求澄清、最小修復、效能重構、規範提交訊息、專案初始化與架構掃描 |
+| 指令 | 用途 |
+| :--- | :--- |
+| `/swarm` | 根據交付條件決定分工和驗收範圍 |
+| `/design doc` | 需要時產出技術規格與契約 |
+| `/new-feature` | 依需求與契約實作、測試、交接 |
+| `/review` | 獨立驗收。支援 `full`、`quick`、`security`、`backup`，保留 `grok` 舊別名 |
+| `/requirement`、`/fix`、`/optimize`、`/commit-msg`、`/project-init`、`/project-scan` | 需求澄清、修復、重構、提交與專案管理 |
+
 
 **內建 24 個跨平台 Skills**：
 - **協作與品質**：`swarm-workflow`、`code-quality-principles`、`refactor-safety`、`size-check`、`external-system-debugging`
@@ -124,24 +110,21 @@ cd swarm-dev-kit
 
 ## English Overview
 
-`swarm-dev-kit` is a maintainable, cross-platform AI coding configuration system designed around the **Antigravity Swarm 4-Stage Multi-Model Workflow**. Maintain your defensive engineering rules, domain skills, and slash commands once, and sync them cleanly across **Antigravity CLI, Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot**.
+`swarm-dev-kit` is a maintainable, cross-platform AI coding configuration system designed around the **risk-based Swarm workflow**. Maintain your defensive engineering rules, domain skills, and slash commands once, and sync them cleanly across **Antigravity CLI, Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot**.
 
 ### 1. Multi-Model Swarm Architecture
 
-Instead of relying on a single model from planning to QA, `swarm-dev-kit` separates responsibilities with strict markdown artifact contracts under `docs/specs/`:
+Lulu coordinates with GPT-6.3 Astra on High, reserving Ultra for major work. Reuse an existing conversation for the same role and task. Assign work by scope, availability and risk. The [workflow](.claude/skills/swarm-workflow/SKILL.md) describes the roles and evidence.
 
-| Stage | Role | Recommended Model | Responsibility & Artifact |
-| :--- | :--- | :--- | :--- |
-| **Stage 1** | **Coordinator** | **Grok**<br>`grok-4.7` | Task decomposition, risk rating, file ownership, final synthesis |
-| **Stage 2** | **Spec & Architect** | **Claude**<br>`claude-opus-5-5[1m]` (`claude-fable-5-2` for new systems) | Read existing codebase, produce `docs/specs/<feature>.spec.md` (DB schema, API contract, file ownership, acceptance criteria) |
-| **Stage 3** | **Developers** | **Claude** (`claude-opus-5-5`, lead) +<br>**Gemini** (`gemini-4-neon`) | Lead: core logic, integration, DB/migrations, auth/payments/concurrency. Co-dev: frontend, low-risk backend, tests, docs. No shared files; output `docs/specs/<feature>.impl.md` |
-| **Stage 4** | **Single-Gate QA** | **Codex** (`gpt-6.2-sol`)<br>High risk: `gpt-daybreak-blue-latest` | Contract, defensive rules and edge cases; outputs `docs/specs/<feature>.verify.md`. Grok is the fallback reviewer. Only failed items are re-verified. |
+- Claude-Spec clarifies contracts when needed. Gemini-Design uses Stitch for new UI. Astra can take over design and iteration. Verify the result in a browser.
+- Codex-Dev leads implementation. Gemini-Dev can take well-defined work. Reproduce bugs with a failing test first. After integration, test all affected callers together.
+- Claude-Accept independently verifies the result. Grok-QA is a backup role with no Grok subscription requirement. Add one targeted Daybreak-Red review for permissions, payments, schema migrations, concurrency or unclear risk. Return reproducible failures to the original developer and retest affected paths.
 
 ### 2. Supported Platforms & Models
 
 - **Antigravity CLI** (`.antigravity/`): `AGENTS.md`, frontmatter-scoped rules, 24 synced skills
 - **Claude Code** (`.claude/` & `.claude-plugin/`): `CLAUDE.md`, rules, skills, commands, project templates, Marketplace plugin support
-- **Codex** (`.codex/`): `AGENTS.md` managed block, `gpt-6.2-sol` / `gpt-6.2-astra` / `gpt-6-luna` profiles, dangerous command guards, 39 `cc-*` skills
+- **Codex** (`.codex/`): `AGENTS.md` managed block, `cc-balanced` (Astra High), `cc-deep` (Astra Ultra) and optional profiles, dangerous command guards, 39 `cc-*` skills
 - **Gemini CLI** (`.gemini/`): `GEMINI.md`, `gemini-4-neon` / `gemini-4-hydrogen` aliases, TOML commands, skill namespace isolation
 - **Cursor** (`.cursor/`): `.mdc` rules, skills, commands, templates
 - **GitHub Copilot** (`.github/`): `copilot-instructions.md` and path-scoped `.instructions.md`

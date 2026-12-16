@@ -1,9 +1,9 @@
 ---
-description: 技術規格設計（Swarm Stage 2 - Claude 架構師：產出 docs/specs/<feature>.spec.md 或 checklist 品質檢查）
+description: 技術規格設計與契約檢查
 argument-hint: "[doc|checklist] 功能描述"
 ---
 
-> **Swarm Stage 2（Claude 技術文件與規格設計）**：本命令由 Claude 架構師（推薦 `claude-opus-5-5[1m]`）執行，為後續開發（Stage 3）與驗收（Stage 4）建立唯一真實規格契約。
+> Swarm 需要設計契約時優先交 Claude-Spec。先核對既有程式碼、共用檔的呼叫端和資料流，記錄範圍、檔案分工及可驗證的條件。
 
 根據參數選擇設計模式：
 
@@ -15,7 +15,7 @@ argument-hint: "[doc|checklist] 功能描述"
 
 ---
 
-## 模式 1：doc（預設 — Swarm Stage 2 標準規格書）
+## 模式 1：doc（預設）
 
 執行前請先閱讀專案中受影響模組的既有 Handler / Service / Model / Component，**嚴禁憑空猜測現有 API 回應包裝或資料表結構**。
 
@@ -23,7 +23,7 @@ argument-hint: "[doc|checklist] 功能描述"
 
 ---
 
-# [功能名稱] 技術規格文件 (Swarm Stage 2 - Claude Spec)
+# [功能名稱] 技術規格文件
 
 - **作者**：Jacky
 - **版本**：v1.0
@@ -64,7 +64,7 @@ argument-hint: "[doc|checklist] 功能描述"
 
 ---
 
-### 五、檔案拆分與實作清單（供 Stage 3 開發者執行，標明每檔由誰改）
+### 五、檔案拆分與實作清單（含負責人、呼叫端和受影響路徑）
 
 | 檔案路徑 | 變更類型 (新增/修改) | 職責說明 | 預估行數 (須符合上限) |
 |----------|----------------------|----------|-----------------------|
@@ -72,7 +72,7 @@ argument-hint: "[doc|checklist] 功能描述"
 
 ---
 
-### 六、驗收標準 (Acceptance Criteria — 供 Stage 4 驗收，並註明檔案分工與風險等級)
+### 六、驗收標準（Acceptance Criteria，含風險等級）
 
 - [ ] **AC-1（核心功能與契約）**：...
 - [ ] **AC-2（極端邊界與空值防禦 — 驗收重點）**：Null/空集合、超長輸入、時區與精度邊界

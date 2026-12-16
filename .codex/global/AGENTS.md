@@ -1,13 +1,12 @@
-# Codex Global Guidance (Swarm Reviewer Edition)
+# Codex Global Guidance
 
-## 多模型 Swarm 角色定位（Stage 4：Codex 驗收）
+## Swarm 協作
 
-在 **Antigravity Swarm 四階段工作流** 的任務中，Codex（`gpt-6.2-sol`）擔任 **單一關驗收者**，不改碼：
-1. **對照契約**：依 `docs/specs/<feature>.spec.md`、`.impl.md` 與 `git diff` 審查架構、API 契約與防禦規則。
-2. **邊界反例**：極端輸入、重複提交與併發、N+1／OOM、半途失敗的資料一致性；實際跑測試取證。
-3. **結論**：寫入 `docs/specs/<feature>.verify.md`，列檔案行號；退件由原開發者修正，只複驗未通過項目。
+Lulu 以 GPT-6.3 Astra 統籌與彙整，日常 High，重大任務才用 Ultra。同一角色處理同一任務時優先延續對話。依目標、風險、額度與可用性分工，保留成員預設。
+需要規格時優先交 Claude-Spec。Codex-Dev 主責核心與整合，Gemini-Dev 可協作 frontend、低風險功能與文件。UI 優先沿用設計或使用 Stitch，Astra 可補位。實作後以瀏覽器驗證。
+修 bug 先寫能重現的失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪測過。由 Claude-Accept 獨立驗收，無法執行時由 Grok-QA 備援。高風險或風險不明加 Daybreak-Red 一次。退件須可重現，複驗涵蓋受影響路徑。
 
-非 Swarm 的單獨任務，照一般工作方式實作與測試。
+以 `cc-swarm-workflow` 為準。Codex-Dev 負責實作和測試，不得自行宣告驗收通過。單獨任務照一般方式進行。
 
 ## AI 協作三原則
 

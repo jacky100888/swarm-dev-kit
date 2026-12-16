@@ -436,8 +436,12 @@ sync_codex_project_skeleton() {
     local dst_dir="${HOME}/.codex/project-template"
 
     mkdir -p "$dst_dir/.codex/tasks/archived" "$dst_dir/.codex/templates"
-    cp "${SCRIPT_DIR}/.codex/tasks/.gitkeep" "$dst_dir/.codex/tasks/.gitkeep"
-    cp "${SCRIPT_DIR}/.codex/tasks/archived/.gitkeep" "$dst_dir/.codex/tasks/archived/.gitkeep"
+    if [[ -f "${SCRIPT_DIR}/.codex/tasks/.gitkeep" ]]; then
+        cp "${SCRIPT_DIR}/.codex/tasks/.gitkeep" "$dst_dir/.codex/tasks/.gitkeep"
+    fi
+    if [[ -f "${SCRIPT_DIR}/.codex/tasks/archived/.gitkeep" ]]; then
+        cp "${SCRIPT_DIR}/.codex/tasks/archived/.gitkeep" "$dst_dir/.codex/tasks/archived/.gitkeep"
+    fi
     cp "${SCRIPT_DIR}/.codex/templates/.gitkeep" "$dst_dir/.codex/templates/.gitkeep"
 }
 
@@ -458,7 +462,7 @@ sync_claude_code() {
     mkdir -p ~/.claude
 
     # 刪除舊配置目錄（保留歷史記錄、projects 等）
-    rm -rf ~/.claude/rules ~/.claude/skills ~/.claude/commands ~/.claude/templates ~/.claude/tasks ~/.claude/tools
+    rm -rf ~/.claude/rules ~/.claude/skills ~/.claude/commands ~/.claude/templates ~/.claude/tools
     print_line "${YELLOW}  已清理舊配置目錄${NC}"
 
     # 複製配置目錄
@@ -466,7 +470,8 @@ sync_claude_code() {
     cp -r "${SCRIPT_DIR}/.claude/skills" ~/.claude/
     cp -r "${SCRIPT_DIR}/.claude/commands" ~/.claude/
     cp -r "${SCRIPT_DIR}/.claude/templates" ~/.claude/
-    cp -r "${SCRIPT_DIR}/.claude/tasks" ~/.claude/
+    # 任務是使用者資料，僅建立目錄。
+    mkdir -p ~/.claude/tasks/archived
     [[ -d "${SCRIPT_DIR}/.claude/tools" ]] && cp -r "${SCRIPT_DIR}/.claude/tools" ~/.claude/
     if [[ -d "${SCRIPT_DIR}/.claude/hooks" ]]; then
         rm -rf ~/.claude/hooks
