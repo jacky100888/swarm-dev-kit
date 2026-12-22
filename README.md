@@ -24,9 +24,9 @@
 
 以 [Swarm 規則](.claude/skills/swarm-workflow/SKILL.md) 為準。Lulu 以 GPT-6.3 Astra 統籌，日常 High，重大任務才用 Ultra。同一任務優先延續對話，依難度、風險、額度與可用性分工。簡單修改可由一人實作。
 
-- **設計**　有契約或架構需求時優先交 Claude-Spec。新 UI 優先由 Gemini-Design 使用 Stitch，既有設計可沿用，Astra 可補位。實作後以瀏覽器驗證。
+- **設計**　有契約或架構需求時優先交 Claude-Spec（Fable 5.2 High，額度不足時暫用 Opus 5.6 High）。新 UI 優先由 Gemini-Design 使用 Stitch，既有設計可沿用，Astra 可補位。實作後以瀏覽器驗證。
 - **開發**　Codex-Dev 主責核心與整合，Gemini-Dev 可協作低風險功能及文件。修 bug 先寫失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪驗證。
-- **驗收**　Claude-Accept 獨立驗收，無法執行才由 Grok-QA 備援。Grok-QA 是角色名稱，無須 Grok 訂閱。權限、金流、schema migration、併發或風險不明時加 Daybreak-Red 一次。退件限可重現問題，由原開發者修正，複驗失敗項目及直接受影響的路徑。
+- **驗收**　Claude-Accept 獨立驗收，預設使用 Opus 5.6 High。主驗無法執行或 Jacky 指定時由 Claude-QA（Sonnet 5.6 High）接手，兩者唯讀，不例行重複驗收。權限、金流、schema migration、併發或風險不明時加 Daybreak-Red 一次。退件限可重現問題，由原開發者修正，複驗失敗項目及直接受影響的路徑。
 
 在 Mac 手動使用 Codex 時，日常可執行 `codex -p cc-balanced`，重大任務可執行 `codex -p cc-deep`。安裝不改個人預設模型，也不會自動建立團隊或切換正在使用的對話。
 
@@ -96,7 +96,7 @@ cd swarm-dev-kit
 | `/swarm` | 根據交付條件決定分工和驗收範圍 |
 | `/design doc` | 需要時產出技術規格與契約 |
 | `/new-feature` | 依需求與契約實作、測試、交接 |
-| `/review` | 獨立驗收。支援 `full`、`quick`、`security`、`backup`，保留 `grok` 舊別名 |
+| `/review` | 獨立驗收。支援 `full`、`quick`、`security`、`backup` |
 | `/requirement`、`/fix`、`/optimize`、`/commit-msg`、`/project-init`、`/project-scan` | 需求澄清、修復、重構、提交與專案管理 |
 
 
@@ -116,9 +116,9 @@ cd swarm-dev-kit
 
 Lulu coordinates with GPT-6.3 Astra on High, reserving Ultra for major work. Reuse an existing conversation for the same role and task. Assign work by scope, availability and risk. The [workflow](.claude/skills/swarm-workflow/SKILL.md) describes the roles and evidence.
 
-- Claude-Spec clarifies contracts when needed. Gemini-Design uses Stitch for new UI. Astra can take over design and iteration. Verify the result in a browser.
+- Claude-Spec (Fable 5.2 High, with Opus 5.6 High as a temporary fallback) clarifies contracts when needed. Gemini-Design uses Stitch for new UI. Astra can take over design and iteration. Verify the result in a browser.
 - Codex-Dev leads implementation. Gemini-Dev can take well-defined work. Reproduce bugs with a failing test first. After integration, test all affected callers together.
-- Claude-Accept independently verifies the result. Grok-QA is a backup role with no Grok subscription requirement. Add one targeted Daybreak-Red review for permissions, payments, schema migrations, concurrency or unclear risk. Return reproducible failures to the original developer and retest affected paths.
+- Claude-Accept (Opus 5.6 High) independently verifies the result. Claude-QA (Sonnet 5.6 High) takes over when the primary reviewer is unavailable or Jacky requests it. Both are read-only. Add one targeted Daybreak-Red review for permissions, payments, schema migrations, concurrency or unclear risk. Return reproducible failures to the original developer and retest affected paths.
 
 ### 2. Supported Platforms & Models
 

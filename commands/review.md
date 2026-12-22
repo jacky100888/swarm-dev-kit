@@ -1,10 +1,10 @@
 ---
 description: Swarm 獨立驗收（架構契約、邊界反例與高風險加驗）
 allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git show:*), Bash(git rev-parse:*), Read, Glob, Grep
-argument-hint: "[full|quick|security|backup|grok] [commit-hash] 預設 full"
+argument-hint: "[full|quick|security|backup] [commit-hash] 預設 full"
 ---
 
-> 依 `swarm-workflow` 由 Claude-Accept 獨立驗收，無法執行時由 Grok-QA 備援。對照需求、契約、實際 diff 和測試輸出，不改碼。確認修 bug 有先失敗再轉綠的證據，共用檔的呼叫端已合併同輪測過。
+> 依 `swarm-workflow` 由 Claude-Accept 獨立驗收，主驗預設 Opus 5.6 High。主驗無法執行或 Jacky 指定時由 Claude-QA（Sonnet 5.6 High）接手。對照需求、契約、實際 diff 和測試輸出，不改碼。確認修 bug 有先失敗再轉綠的證據，共用檔的呼叫端已合併同輪測過。
 
 參數值：「$ARGUMENTS」
 
@@ -15,7 +15,7 @@ argument-hint: "[full|quick|security|backup|grok] [commit-hash] 預設 full"
 - `/review` 或 `/review full` → **全量驗收**（架構契約 + 邊界反例）
 - `/review quick` → 快速檢視，不取代必要驗收
 - `/review security` → 權限、金流、schema migration、併發或風險不明時，加 Daybreak-Red 一次，只提供相關 diff
-- `/review backup`（相容舊別名 `/review grok`）→ Grok-QA 備援或 Jacky 點名複核。沿用角色的現有模型，無須 Grok 訂閱。
+- `/review backup` → Claude-QA（Claude 訂閱 Sonnet 5.6 High）備援。額外複核限 Jacky 點名。
 
 ---
 
