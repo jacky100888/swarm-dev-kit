@@ -26,7 +26,7 @@ applyTo: "**"
 ## 驗收與交付
 
 - 測試通過後由 Claude-Accept 獨立驗收，對照契約、防禦規則及邊界反例，不改碼。主驗預設 Opus 5.6 High。主驗無法執行或 Jacky 指定時，由 Claude-QA（Claude 訂閱 Sonnet 5.6 High）接手。兩者皆唯讀，不驗自己的實作，不例行重複驗收。共用額度不足時先確認可用性，兩者皆不可用時另選獨立驗收者，無人可驗則標示未驗。
-- 僅權限、金流、schema migration、併發或風險不明時，加 Daybreak-Red 一次，只提供相關 diff。避開已停用的模型別名，另開新對話，以 gpt-6-sol High 搭配單次 `-c daybreak=true` 啟用 Daybreak Blue 唯讀加驗。核對帳號與模型支援、實際啟動參數、退出碼 0、`turn.completed` 與驗收結論。失敗或降級標示未驗，不得放行。額外 Claude-QA 複核或 Claude-Spec 加審只在 Jacky 點名時做。
+- 僅權限、金流、schema migration、併發或風險不明時，加 Daybreak-Red 一次，只提供相關 diff。若舊對話綁定停用別名或舊模型，另開新對話。以 gpt-6-astra High 搭配單次 `--cyber-access-program daybreak_blue` 啟用 Daybreak Blue 唯讀加驗。核對帳號與模型支援、實際啟動參數、退出碼 0、`turn.completed` 與驗收結論。失敗或降級標示未驗，不得放行。額外 Claude-QA 複核或 Claude-Spec 加審只在 Jacky 點名時做。
 - 退件須附能重現的測試或操作、預期和實際結果，否則列為建議。退回原開發者，複驗失敗項目與修正直接影響的路徑，依風險擴大回歸。必要驗收通過才回報完成，列出證據、未驗項目及剩餘風險。
 - 工具無法派工時，說明缺少的角色及未驗範圍。自審不能代替獨立驗收。
 
