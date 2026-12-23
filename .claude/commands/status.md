@@ -33,7 +33,7 @@ description: 顯示當前加載的配置狀態
 設計：/design, /design checklist, /requirement, /requirement interrogate
 初始化：/project-init, /project-scan, /style-extract
 工具：/ruanzhu
-診斷：/status, /check-toolsearch
+診斷：/status
 ```
 
 ## 執行步驟

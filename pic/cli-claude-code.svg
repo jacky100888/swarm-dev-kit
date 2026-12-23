@@ -97,7 +97,7 @@
   <text x="678" y="380" class="cc-mute">frontend-dev · refactor-safety</text>
   <text x="678" y="396" class="cc-mute">redis-safety · ops-safety · …</text>
 
-  <text x="678" y="426" class="cc-emph">Commands 显式（18 个）</text>
+  <text x="678" y="426" class="cc-emph">Commands 显式（15 个）</text>
   <text x="678" y="444" class="cc-mute">/fix · /review · /commit-msg</text>
   <text x="678" y="460" class="cc-mute">/optimize · /design · /requirement</text>
   <text x="678" y="476" class="cc-mute">/new-feature · /skill-install · …</text>

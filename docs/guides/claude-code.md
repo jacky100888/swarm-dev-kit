@@ -90,22 +90,7 @@
 | `/project-scan` | 掃描項目生成配置（CLAUDE.md/restart.sh/ignore/Docker） | `/project-scan` |
 | `/style-extract` | 從程式碼或設計圖提取樣式變量 | `/style-extract` |
 | `/ruanzhu` | 生成軟著源程式碼 DOCX 文件 | `/ruanzhu "系統名稱" 60` |
-| `/check-toolsearch` | 檢查 ToolSearch/WebSearch 是否可用 | `/check-toolsearch` |
-| `/cache-patch` | 1h 快取補丁 | `/cache-patch` 或 `/cache-patch status` |
-| `/patch` | Claude Code 綜合補丁（一鍵全部） | `/patch` 或 `/patch status` |
 | `/status` | 顯示當前配置狀態（Rules/Skills/LSP） | `/status` |
-
-
-`/cache-patch`驗證效果:
-![cache-check](../../pic/cache-check.png)
-
-
-注：`/patch` 只是讓 CC 繞過 Chrome 訂閱檢查。如需要自定義渠道的外掛，可以掃碼聯繫作者免費獲取外掛地址，僅供學習使用。
-
-![Chrome 外掛獨立配置介面（可指定自定義模型）](../../pic/cc-chrome-plugin-1.png)
-
-Claude Code 聯動 Chrome 擴展效果圖：
-![Claude Code 聯動 Chrome 擴展效果圖](../../pic/cc-chrome-plugin-2.png)
 
 ### 1.4 Claude Code 推薦外掛（聲明式安裝）
 
@@ -174,65 +159,21 @@ claude plugin install frontend-design@claude-plugins-official
 
 ---
 
-## 3. 綜合補丁工具
+## 3. 最佳實踐
 
-### 補丁項一覽
-
-| 補丁 | 說明 | 管理工具 |
-|------|------|---------|
-| Chrome 訂閱繞過 | `/chrome` 命令不再要求 claude.ai 訂閱 | `patch-claude.py` |
-| Context Warning 禁用 | 禁用上下文接近上限時的警告（不影響 auto-compact） | `patch-claude.py` |
-| Auth conflict 抑制 | 抑制 Chrome 補丁導致的誤觸發 OBK 警告 | `patch-claude.py` |
-| Read/Search 摺疊禁用 | 禁止 Read/Search 工具結果摺疊 | `patch-claude.py` |
-| ToolSearch 域名解除 | 允許 ToolSearch 訪問任意域名（第三方中轉用戶） | `patch-toolsearch.py` |
-| 1h Prompt Cache | 啟用 1 小時 prompt 快取 | `claude-1h-cache-patch.js` |
-
-### 支持的安裝方式
-
-bun 官方二進制 / npm / pnpm / Homebrew / VS Code / Cursor
-
-### 使用方法
-
-**1. 一鍵全部補丁（推薦）**
-
-```bash
-/patch
-```
-
-**2. 查看全部補丁狀態**
-
-```bash
-/patch status
-```
-
-**3. 單獨管理某項補丁**
-
-```bash
-/patch toolsearch    # ToolSearch 域名解除
-/patch cache         # 1h Prompt Cache
-/patch tui           # 互動式 TUI（Chrome/Context/Auth/Collapse）
-/patch restore       # 還原 patch-claude.py 管理的補丁
-```
-
-> **注意**：Claude Code 更新後補丁會被覆蓋，需重新執行 `/patch`。
-
----
-
-## 4. 最佳實踐
-
-### 4.1 讓自動化為你工作
+### 3.1 讓自動化為你工作
 
 - **不要干預 Rules**：它們在後臺保護你，比如防止 Claude 修改測試
 - **不要手動加載 Skills**：操作相關文件時自動生效
 - **相信防禦機制**：複雜任務會自動要求確認計劃後再執行
 
-### 4.2 避免的做法
+### 3.2 避免的做法
 
 - ❌ 不要繞過 Rules 的保護機制
 - ❌ 不要在簡單任務上使用複雜命令
 - ❌ 不要忽略文件同步提醒
 
-### 4.3 上下文管理（省 token）
+### 3.3 上下文管理（省 token）
 
 - 一個 session 一個任務，避免"順便再幫我..."加速上下文膨脹
 - 旁路問題用 `/btw`，問答不寫入對話歷史，不消耗上下文
@@ -241,7 +182,7 @@ bun 官方二進制 / npm / pnpm / Homebrew / VS Code / Cursor
 
 ---
 
-## 5. 常見問題
+## 4. 常見問題
 
 ### Q: 為什麼 Claude 總是先說明計劃再執行？
 
@@ -278,7 +219,7 @@ Claude 會：
 
 ---
 
-## 6. 目錄結構
+## 5. 目錄結構
 
 ```
 .claude/
@@ -307,7 +248,6 @@ Claude 會：
 │   ├── design.md                 # 技術設計（doc/checklist）
 │   ├── requirement.md            # 需求分析（doc/interrogate）
 │   ├── optimize.md               # 系統優化（full/ux/perf/code）
-│   ├── check-toolsearch.md      # ToolSearch 可用性檢查
 │   ├── ruanzhu.md                # 軟著源程式碼 DOCX 生成
 │   ├── status.md
 │   └── ...
@@ -315,7 +255,6 @@ Claude 會：
     └── ruanzhu/                  # 軟著生成腳本
 
 tools/                            # 工具腳本（不同步到 ~/.claude/）
-├── patch-toolsearch.py           # ToolSearch 域名限制解除補丁
 ├── sync-config.sh                # 配置同步腳本（macOS/Linux）
 └── sync-config.bat               # 配置同步腳本（Windows）
 ```
@@ -351,7 +290,7 @@ tools/                            # 工具腳本（不同步到 ~/.claude/）
 
 ---
 
-## 7. 開發指南
+## 6. 開發指南
 
 ### LSP 服務器配置（v2.0.67+ 支持）
 
