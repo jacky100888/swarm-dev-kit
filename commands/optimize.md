@@ -1,6 +1,6 @@
 ---
 description: 系統優化掃描（full/ux/perf/code 四種模式）
-allowed-tools: Bash(git ls-files:*), Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git stash:*), Bash(git checkout:*), Bash(go build:*), Bash(go test:*), Bash(go vet:*), Bash(npm run build:*), Bash(npm test:*), Bash(npx vue-tsc:*), Bash(mvn compile:*), Bash(mvn test:*), Bash(wc:*), Bash(python -m pytest:*), Read, Glob, Grep, Edit, Write, Agent, WebSearch
+allowed-tools: Bash(git ls-files:*), Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(go build:*), Bash(go test:*), Bash(go vet:*), Bash(npm run build:*), Bash(npm test:*), Bash(npx vue-tsc:*), Bash(mvn compile:*), Bash(mvn test:*), Bash(wc:*), Bash(python -m pytest:*), Read, Glob, Grep, Edit, Write, Agent, WebSearch
 argument-hint: "[ux|perf|code] 預設 full 全量掃描"
 ---
 
@@ -389,8 +389,7 @@ git ls-files --exclude-standard | xargs wc -l 2>/dev/null | tail -1
 
 ```bash
 # 記錄當前狀態
-git stash list  # 確認 stash 乾淨
-git status      # 確認工作區狀態
+git status --short
 
 # 運行現有測試作為基線
 # Go:
@@ -407,18 +406,17 @@ npm run build 2>&1 | tail -5
 對每一個待修復項，按以下流程執行：
 
 ```
-1. 暫存當前狀態
-   git stash push -m "optimize-backup-{序號}"
+1. 記下本項要改的文件與原內容
+   不用 git stash / git checkout 備份或回滾：會連未提交的變更和前幾項的修復一起清掉
 
 2. 執行修復
    Edit 相關文件
 
 3. 驗證
    ├── 有測試 → 運行相關測試，對比基線
-   │   ├── 通過 → git stash drop（丟棄備份），繼續下一項
+   │   ├── 通過 → 繼續下一項
    │   └── 失敗 → 回滾：
-   │       git checkout -- {修改的文件}
-   │       git stash pop
+   │       只把本項改過的地方改回原樣
    │       標記該項為「需人工處理」，說明失敗原因
    │
    └── 無測試 → 編譯/構建驗證

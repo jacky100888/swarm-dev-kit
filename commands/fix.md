@@ -6,7 +6,7 @@ argument-hint: "[debug] 問題描述。預設快速修復"
 
 > **流程主權聲明**：本命令是用戶顯式調用的修復/調試工作流，已內置「快速修復」(模式 1) 和「debug 系統化調試」(模式 2) 兩套獨立流程。
 > 禁止在本流程執行期間調用 `superpowers:systematic-debugging`、`superpowers:brainstorming`、`superpowers:writing-plans` 或任何會接管修復/調試流程的外部 skill；本命令自己就是調試流程，無需再嵌套一層。
-> 業務領域類 skill（如 `redis-safety`、`api-contract-safety`、`payment-callback-safety`、`time-zone-safety` 等觸發條件匹配的安全/規範類技能）正常按需加載，僅作防禦性參考，不接管流程。
+> 業務領域類 skill（如 `redis-safety`、`api-design-safety`、`payment-callback-safety`、`time-zone-safety` 等觸發條件匹配的安全/規範類技能）正常按需加載，僅作防禦性參考，不接管流程。
 > 本聲明依據 superpowers 自身的優先級規則：用戶顯式指令 > superpowers skills。
 
 根據參數選擇模式：

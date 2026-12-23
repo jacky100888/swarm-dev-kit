@@ -122,6 +122,7 @@ normalize_non_claude_skill_text() {
         find "${target_path}" -type f \( -name '*.md' -o -name '*.toml' -o -name '*.yaml' \) -print0 \
             | xargs -0 sed -i.bak \
                 -e "s/\`superpowers:systematic-debugging\`/通用系統化調試流程/g" \
+                -e "s|\`/fix debug\`|通用系統化調試流程|g" \
                 -e "s/\`superpowers:brainstorming\`/通用頭腦風暴流程/g" \
                 -e "s/\`superpowers:writing-plans\`/通用計劃編寫流程/g" \
                 -e "s/superpowers 自身的優先級規則/用戶顯式指令優先原則/g" \
@@ -131,6 +132,7 @@ normalize_non_claude_skill_text() {
     elif [[ -f "${target_path}" ]]; then
         sed -i.bak \
             -e "s/\`superpowers:systematic-debugging\`/通用系統化調試流程/g" \
+            -e "s|\`/fix debug\`|通用系統化調試流程|g" \
             -e "s/\`superpowers:brainstorming\`/通用頭腦風暴流程/g" \
             -e "s/\`superpowers:writing-plans\`/通用計劃編寫流程/g" \
             -e "s/superpowers 自身的優先級規則/用戶顯式指令優先原則/g" \

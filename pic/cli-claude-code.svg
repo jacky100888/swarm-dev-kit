@@ -104,7 +104,7 @@
 
   <text x="678" y="506" class="cc-emph">Plugins（marketplace）</text>
   <text x="678" y="524" class="cc-mute">context7 · frontend-design</text>
-  <text x="678" y="540" class="cc-mute">superpowers · code-review</text>
+  <text x="678" y="540" class="cc-mute">code-review</text>
   <text x="678" y="556" class="cc-mute">gopls/jdtls/pyright/typescript LSP</text>
 
   <text x="678" y="586" class="cc-emph">部署来源</text>

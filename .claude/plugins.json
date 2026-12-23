@@ -49,12 +49,6 @@
       "description": "TypeScript/JavaScript LSP 支持"
     },
     {
-      "id": "superpowers",
-      "marketplace": "claude-plugins-official",
-      "name": "Superpowers",
-      "description": "結構化開發框架：TDD、系統化調試、頭腦風暴、子代理驅動開發"
-    },
-    {
       "id": "code-review",
       "marketplace": "claude-plugins-official",
       "name": "Code Review",

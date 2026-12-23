@@ -93,7 +93,7 @@ Bug 現象 → 涉及外部黑盒?
 
 | skill | 何時用 | 與本 skill 關係 |
 |------|------|-------------|
-| `superpowers:systematic-debugging` | 通用 bug 調試 | 上游通用方法論;本 skill 在其之上加"先抓資料"硬規則 |
+| `/fix debug` | 通用 bug 調試 | 通用調試流程;本 skill 在其之上加"先抓資料"硬規則 |
 | `api-design-safety` | 自己設計 API 時 | 主動設計;本 skill 是被動適配第三方 |
 
 ---

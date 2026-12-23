@@ -9,12 +9,9 @@ description: 顯示當前加載的配置狀態
 ```
 ## 當前配置狀態
 
-### Rules（始終生效）
-- claude-code-defensive.md - 防禦性規則
-- ops-safety.md - 運維安全
-- doc-sync.md - 文件同步
-- bash-style.md - Bash 編寫規範
-- lsp-usage.md - LSP 使用規則
+### Rules
+- 始終載入：chinese-language.md
+- 按文件類型載入：[本次會話已觸發的規則，例如 claude-code-defensive.md、file-size-limit.md]
 
 ### Skills（按需加載）
 [根據本次會話操作的文件類型列出]
@@ -32,7 +29,6 @@ description: 顯示當前加載的配置狀態
 開發：/new-feature, /review security
 設計：/design, /design checklist, /requirement, /requirement interrogate
 初始化：/project-init, /project-scan, /style-extract
-工具：/ruanzhu
 診斷：/status
 ```
 

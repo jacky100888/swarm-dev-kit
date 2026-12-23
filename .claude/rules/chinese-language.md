@@ -1,6 +1,6 @@
 # 中文語言規則（繁體中文）
 
-> CRITICAL: You MUST respond in Traditional Chinese (zh-Hant-TW) at ALL times unless explicitly requested otherwise.
+> 預設以繁體中文（zh-Hant-TW）回覆，使用者明確要求其他語言時除外。
 > 本規則為預設語言約束。更具體規則（如專案既有規範、使用者明確要求）優先級更高。
 > 適用於：回覆文字、程式碼註解、commit message、技術設計文件與驗收報告。
 > 不適用於：技術術語、程式碼識別符、錯誤日誌原文。
@@ -28,9 +28,3 @@
 | 技術術語 | 英文原文 | `GORM`, `Gin`, `context.Context` |
 | 變數命名 | 英文 | `userId`, `orderList`, `GetUser()` |
 | 錯誤日誌 | 保持原文 | `log.Printf("connection refused: %v", err)` |
-
-## 規則溯源
-
-```
-> 📋 本回覆遵循：`chinese-language.md` - [章節]
-```

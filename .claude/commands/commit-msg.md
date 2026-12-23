@@ -84,7 +84,7 @@ EOF
 - **必須**用 heredoc（`<<'EOF'` 單引號圍欄，防變量展開），讓 git 在倉庫裡保留 subject 單行 + 空行 + body 多行 bullet 的結構。
 - ❌ `git commit -m "feat: x\n- a\n- b"` —— `\n` 是字面字串，shell 不會解析，整段會塞進 subject。
 - ❌ `git commit -m "feat: x - a - b"` —— body 被壓成單行，GitHub Release / `git log` 都無法渲染列表。
-- ❌ 把多個 bullet 用空格拼進 subject —— subject 應保持單一主題，不超過 80 字符。
+- ❌ 把多個 bullet 用空格拼進 subject —— subject 應保持單一主題，不超過 50 字符。
 - 落盤後用 `git log -1 --pretty=format:'%s%n---%n%b'` 自驗。
 
 ---

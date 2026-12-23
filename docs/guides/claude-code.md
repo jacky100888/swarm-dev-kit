@@ -13,7 +13,7 @@
 | 規則 | 作用 | 觸發場景 |
 |------|------|---------|
 | `claude-code-defensive.md` | 防止測試篡改、過度工程化、中途放棄 | 始終生效 |
-| `file-size-limit.md` | 文件行數超限時警告，提供簡化選項 | 修改程式碼文件時 |
+| `file-size-limit.md` | 文件行數超限時，在最後的回覆列出警告與拆分建議 | 修改程式碼文件時 |
 | `ops-safety.md` | 危險命令確認、回滾方案、風險提示 | 始終生效（詳細規範見 skills） |
 | `doc-sync.md` | 配置/結構變更時提醒更新文件 | 修改配置時 |
 | `bash-style.md` | Bash 核心規範：禁止行尾註釋 | 始終生效（詳細規範見 skills） |
@@ -21,7 +21,7 @@
 
 **效果示例**：
 - Claude 不會修改測試來適配錯誤程式碼
-- 文件行數超限時自動警告，可選擇立即簡化或稍後處理
+- 文件行數超限時會在最後的回覆提醒，要拆分再執行 `/size-check`
 - 執行 `sysctl` 等危險命令前會提示風險和回滾方案
 - 新增命令後會提醒你更新 README
 
@@ -106,7 +106,6 @@
 | `pyright-lsp` | Python 語言 LSP 支持 |
 | `security-guidance` | 程式碼安全審計指導 |
 | `typescript-lsp` | TypeScript/JS LSP 支持 |
-| `superpowers` | 結構化開發框架：TDD、調試、頭腦風暴 |
 | `code-review` | 多審查者程式碼審查 + 置信度評分 |
 
 **推薦安裝方式：**
@@ -165,7 +164,7 @@ claude plugin install frontend-design@claude-plugins-official
 
 - **不要干預 Rules**：它們在後臺保護你，比如防止 Claude 修改測試
 - **不要手動加載 Skills**：操作相關文件時自動生效
-- **相信防禦機制**：複雜任務會自動要求確認計劃後再執行
+- **相信防禦機制**：需求清楚的任務會直接做完再回報，不可逆或危險的操作會先確認
 
 ### 3.2 避免的做法
 
@@ -184,9 +183,9 @@ claude plugin install frontend-design@claude-plugins-official
 
 ## 4. 常見問題
 
-### Q: 為什麼 Claude 總是先說明計劃再執行？
+### Q: Claude 什麼時候會先問我？
 
-A: 這是 `claude-code-defensive.md` 規則的要求。複雜任務（超過 3 個步驟或涉及多個文件）必須先說明計劃，等你確認後再執行。這是為了防止 Claude 盲目修改程式碼。
+A: 需求有歧義且會影響結果，或操作不可逆、有危險時，會先說明計劃並等你確認。其他任務會直接實現、驗證再回報。規則在 `claude-code-defensive.md` 和 `ops-safety.md`。
 
 ### Q: 為什麼執行系統命令時 Claude 會問很多問題？
 
@@ -285,7 +284,7 @@ tools/                            # 工具腳本（不同步到 ~/.claude/）
 ### 設計理念
 
 1. **按需加載**：語言規範用 Skills，只在操作相關文件時加載，節省 tokens
-2. **規則溯源**：每次回覆聲明依據的規則/技能，便於追蹤和調整
+2. **規則溯源**：實際載入的技能，或改變了做法的防禦規則，在回覆末尾用一行註明
 3. **簡潔優先**：CLAUDE.md 只放身份/偏好，具體約束放 rules
 
 ---
