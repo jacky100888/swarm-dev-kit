@@ -4,7 +4,7 @@ allowed-tools: Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git s
 argument-hint: "[full|quick|security|backup] [commit-hash] 預設 full"
 ---
 
-> 依 `swarm-workflow` 由 Claude-Accept 獨立驗收，主驗預設 Opus 5.6 High。主驗無法執行或 Jacky 指定時由 Claude-QA（Sonnet 5.6 High）接手。對照需求、契約、實際 diff 和測試輸出，不改碼。確認修 bug 有先失敗再轉綠的證據，共用檔的呼叫端已合併同輪測過。
+> 依 `swarm-workflow` 由 Claude-Accept 獨立驗收，主驗預設 Opus 5.6 High。主驗無法執行或 Jacky 指定時由 Claude-QA（Sonnet 5.6 High）接手。實作者用 Opus 時，改由 Claude-QA 或其他非 Opus 成員驗收。對照需求、契約、實際 diff 和測試輸出，不改碼。確認修 bug 有先失敗再轉綠的證據，共用檔的呼叫端已合併同輪測過。
 
 參數值：「$ARGUMENTS」
 

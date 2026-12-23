@@ -3,7 +3,7 @@ description: 依據需求與契約實作、測試並交付驗收證據
 argument-hint: "[功能描述 或 docs/specs/<feature>.spec.md 路徑]"
 ---
 
-> 依 `swarm-workflow` 分工。核心與整合優先交 Codex-Dev，Gemini-Dev 可協作，只改分配給自己的檔案。新 UI 優先用 Stitch，Astra 可補位，保留設計依據並用瀏覽器驗證。
+> 依 `swarm-workflow` 分工。核心與整合優先交 Codex-Dev，Gemini-Dev 可協作，只改分配給自己的檔案。新 UI 優先用 Stitch，Lulu 或負責的開發者可補位，保留設計依據並用瀏覽器驗證。
 
 功能需求或規格路徑：「$ARGUMENTS」
 

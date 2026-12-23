@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "swarm-dev-kit",
-      "description": "多模型 Swarm 協作與防禦性 AI 編碼配置體系 | Multi-Model Swarm Workflow & Defensive AI Coding Config Kit (Astra coordination, independent review)",
+      "description": "多模型 Swarm 協作與防禦性 AI 編碼配置體系 | Multi-Model Swarm Workflow & Defensive AI Coding Config Kit (risk-based assignment, independent review)",
       "version": "1.2.0",
       "author": {
         "name": "Jacky Lee"
