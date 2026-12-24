@@ -73,7 +73,7 @@
 | 命令 | 用途 | 使用示例 |
 |------|------|---------|
 | `/review security` | 安全審查當前分支程式碼 | `/review security` |
-| `/optimize` | 系統優化（UX/性能/程式碼/安全/語法糖/最佳實踐） | `/optimize` 或 `/optimize perf` |
+| `/optimize` | 以量得到的目標反覆優化，直接修改並回報前後數字 | `/optimize 會員列表 API p95 降到 200ms` 或 `/optimize perf` |
 | `/new-feature` | 新功能全流程（需求→設計→實現） | `/new-feature 用戶導出功能` |
 | `/design doc` | 生成技術設計文件框架 | `/design doc 用戶權限模組` |
 | `/requirement doc` | 生成需求文件框架 | `/requirement doc 報表功能` |
@@ -131,7 +131,7 @@ claude plugin install frontend-design@claude-plugins-official
 | 正式程式碼審查 | `/review` | ⭐⭐ |
 | 複雜 Bug 排查 | `/fix debug 問題描述` | ⭐⭐⭐ |
 | 安全審查 | `/review security` | ⭐⭐⭐ |
-| 系統優化評估 | `/optimize` | ⭐⭐⭐ |
+| 系統優化 | `/optimize 對象與目標` | ⭐⭐⭐ |
 | 開發新功能 | `/new-feature 功能名` | ⭐⭐⭐ |
 | 新項目初始化 | `/project-init` | ⭐⭐⭐ |
 
@@ -150,10 +150,9 @@ claude plugin install frontend-design@claude-plugins-official
 └─ 只要設計 → /design doc 模組名
 
 系統優化？
-├─ 全量評估 → /optimize
-├─ 僅性能 → /optimize perf
-├─ 僅程式碼質量 → /optimize code
-└─ 僅 UX → /optimize ux
+├─ 有明確目標 → /optimize 對象與目標
+├─ 只看單一面向 → /optimize perf、/optimize code 或 /optimize ux
+└─ 還沒有目標 → /optimize（先量現況，再自行訂目標）
 ```
 
 ---
@@ -246,7 +245,7 @@ Claude 會：
 │   ├── review.md                 # 程式碼審查（full/quick/security）
 │   ├── design.md                 # 技術設計（doc/checklist）
 │   ├── requirement.md            # 需求分析（doc/interrogate）
-│   ├── optimize.md               # 系統優化（full/ux/perf/code）
+│   ├── optimize.md               # 以量得到的目標反覆優化
 │   ├── ruanzhu.md                # 軟著源程式碼 DOCX 生成
 │   ├── status.md
 │   └── ...
