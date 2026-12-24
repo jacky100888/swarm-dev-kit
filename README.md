@@ -25,7 +25,7 @@
 以 [Swarm 規則](.claude/skills/swarm-workflow/SKILL.md) 為準。Lulu 用目前對話的模型統籌，日常 effort 用 medium 或 high，難題再調高。只有 Jacky 點名或需要大型平行研究時，才另開 Codex Ultra。同一任務優先延續對話，依難度、風險、額度與可用性分工。簡單修改由 Lulu 直接做，或交一位開發者。
 
 - **設計**　有契約或架構需求時優先交 Claude-Spec（Fable 5.2 High，額度不足時暫用 Opus 5.6 High）。新 UI 優先由 Gemini-Design 使用 Stitch，既有設計可沿用，Lulu 或負責的開發者可補位。實作後以瀏覽器驗證。
-- **開發**　Codex-Dev 主責核心與整合，Gemini-Dev 可協作低風險功能及文件。修 bug 先寫失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪驗證。
+- **開發**　Codex-Dev 主責核心與整合，Gemini-Dev 可協作低風險功能及文件。修 bug 先寫失敗測試，修完轉綠。改共用檔先列呼叫端，合併後同輪驗證。送驗前實際啟動程式，操作受影響的路徑，步驟記在專案的 `.claude/skills/verify/SKILL.md`。
 - **驗收**　Claude-Accept 獨立驗收，預設使用 Opus 5.6 High。主驗無法執行或 Jacky 指定時由 Claude-QA（Sonnet 5.6 High）接手，兩者唯讀，不例行重複驗收。實作者用 Opus 時，改由 Claude-QA 或其他非 Opus 成員驗收。權限、金流、schema migration、併發或風險不明時加 Daybreak-Red 一次。退件限可重現問題，由原開發者修正，複驗失敗項目及直接受影響的路徑。
 
 在 Mac 手動使用 Codex 時，日常可執行 `codex -p cc-balanced`，重大任務可執行 `codex -p cc-deep`。安裝不改個人預設模型，也不會自動建立團隊或切換正在使用的對話。

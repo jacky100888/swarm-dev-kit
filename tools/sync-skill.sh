@@ -115,6 +115,7 @@ should_sync() {
     return 0
 }
 
+# verify 是各專案自己的技能，所有平台都讀專案內同一份，不改寫成全域路徑。
 normalize_non_claude_skill_text() {
     local target_path="$1"
 
@@ -127,7 +128,8 @@ normalize_non_claude_skill_text() {
                 -e "s/\`superpowers:writing-plans\`/通用計劃編寫流程/g" \
                 -e "s/superpowers 自身的優先級規則/用戶顯式指令優先原則/g" \
                 -e "s/走通用 systematic-debugging/走通用系統化調試流程/g" \
-                -e "s|\.claude/skills/|~/.agents/skills/|g"
+                -e "s|\.claude/skills/|~/.agents/skills/|g" \
+                -e "s|~/.agents/skills/verify/|.claude/skills/verify/|g"
         find "${target_path}" -type f -name '*.bak' -delete
     elif [[ -f "${target_path}" ]]; then
         sed -i.bak \
@@ -138,6 +140,7 @@ normalize_non_claude_skill_text() {
             -e "s/superpowers 自身的優先級規則/用戶顯式指令優先原則/g" \
             -e "s/走通用 systematic-debugging/走通用系統化調試流程/g" \
             -e "s|\.claude/skills/|~/.agents/skills/|g" \
+            -e "s|~/.agents/skills/verify/|.claude/skills/verify/|g" \
             "${target_path}"
         rm -f "${target_path}.bak"
     fi
